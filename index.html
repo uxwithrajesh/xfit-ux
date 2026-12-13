@@ -1249,6 +1249,42 @@ body{background:radial-gradient(ellipse at 25% 0%,var(--brand-soft),transparent 
 .cp{padding-inline:3px!important}
 .cp .cpl{display:block;max-width:100%;font-size:11px;letter-spacing:-.2px}
 @media(max-width:370px){.cp .cpl{font-size:10.4px;letter-spacing:-.3px}}
+
+/* ===== V9.16 tiles — one leaf-shaped family, drawn from the logo =====
+   Leaf corner: three soft corners and one tight tip (like the logo's leaves). */
+:root{--leaf-r:20px 20px 20px 6px;--leaf-badge:14px 4px 14px 4px}
+.grid2:has(>.xt){gap:12px}
+.xt{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:2px;
+ min-height:172px;padding:12px 12px 10px;border-radius:var(--leaf-r);background:#fff;border:1px solid color-mix(in srgb,var(--xl) 22%,#E3E9E5);
+ box-shadow:0 1px 0 rgba(15,42,30,.03),0 8px 20px -14px color-mix(in srgb,var(--xd) 60%,transparent);color:var(--logo-ink);
+ transition:transform .16s var(--ease-out),box-shadow .2s}
+.xt:active{transform:scale(.97)}
+.xt:focus-visible{outline:2px solid var(--xd);outline-offset:2px}
+.xt-leaf{position:absolute;right:-14px;bottom:-22px;width:74px;height:98px;z-index:-1;transform:rotate(28deg);fill:var(--xl);opacity:.10;transition:opacity .3s,transform .5s var(--ease-out)}
+.xt:hover .xt-leaf{opacity:.16;transform:rotate(22deg) scale(1.05)}
+.xt-top{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+.xt-ic{width:34px;height:34px;border-radius:var(--leaf-badge);display:grid;place-items:center;background:var(--xl);color:var(--xo);box-shadow:0 6px 12px -6px var(--xl);flex:none}
+.xt-ic .i{width:18px;height:18px}
+.xt-st{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:600;line-height:1;padding:5px 8px;border-radius:20px;background:var(--xs);color:var(--xd);white-space:nowrap}
+.xt-st i{width:6px;height:6px;border-radius:50%;background:var(--xl)}
+.xt-name{font-size:13.5px;font-weight:600;line-height:1.25}
+.xt-desc{font-size:10.5px;line-height:1.4;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:29px}
+.xt-val{margin-top:auto;padding-top:6px;font-size:23px;font-weight:600;letter-spacing:-.4px;line-height:1.1;white-space:nowrap}
+.xt-val small{font-size:11px;font-weight:500;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+.xt-spark{display:block;width:100%;height:28px;margin-top:6px;overflow:visible}
+@media(max-width:360px){.xt{padding:10px 10px 8px;min-height:164px}.xt-val{font-size:20px}.xt-st{font-size:10px;padding:4px 6px}}
+
+/* Care Path, Explore and other icon tiles share the same leaf language */
+.view .cp{background:#fff!important;border:1px solid #E3E9E5!important;border-radius:var(--leaf-r)!important;box-shadow:0 8px 18px -14px rgba(15,42,30,.35)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:hidden;position:relative;isolation:isolate;transition:transform .16s var(--ease-out)}
+.view .cp::before,.view .cp::after{display:none!important}
+.view .cp:not(.xf-explore-card) .ci{width:42px!important;height:42px!important;border-radius:var(--leaf-badge)!important;display:grid!important;place-items:center;background:color-mix(in srgb,var(--cc,var(--leaf-cyan-deep)) 12%,#fff)!important;color:var(--cc,var(--leaf-cyan-deep))!important}
+.view .cp:not(.xf-explore-card) .ci .i{width:22px;height:22px}
+.view .cp:not(.xf-explore-card){border-color:color-mix(in srgb,var(--cc,#E3E9E5) 20%,#E3E9E5)!important}
+.view .xf-explore-card .ci{width:48px!important;height:48px!important;border-radius:var(--leaf-badge)!important;background:var(--surface)!important}
+.cp-group .gl{display:flex;align-items:center;gap:8px}
+.cp-group .gl::before{content:"";width:9px;height:13px;border-radius:9px 0 9px 0;background:var(--leaf-edge);transform:rotate(45deg)}
+.cp-group:nth-of-type(1) .gl::before{background:var(--leaf-red)}.cp-group:nth-of-type(2) .gl::before{background:var(--leaf-orange)}.cp-group:nth-of-type(3) .gl::before{background:var(--leaf-green)}
+@media(prefers-reduced-motion:reduce){.xt,.xt-leaf,.view .cp{transition:none!important}}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1461,9 +1497,26 @@ function barChart(series,color,h=150){
  return `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:${h}px">${series.map((v,i)=>{const bh=Math.max(3,v/mx*(h-34));return `<rect x="${i*(bw+4)}" y="${h-22-bh}" width="${bw}" height="${bh}" rx="3" fill="${v?color:'#e9eeeb'}"/>`}).join('')}
  ${['6am','12pm','6pm','12am','6am'].map((l,i)=>`<text x="${i*w/4}" y="${h-4}" font-size="10" fill="#66726c" text-anchor="${i==0?'start':i==4?'end':'middle'}">${l}</text>`).join('')}</svg>`;
 }
-function tile(k){const v=D.vitals[k];return `<button class="tile ${v.g}" data-go="${k==='slp'?'sleep':k==='fall'?'fall':'tracker'}" data-p="${k}">
-  <div class="tile-head"><h4>${v.name}</h4><div class="ic" style="background:${v.c};color:${v.c}">${I(v.icon)}</div></div><div class="desc">${v.desc}</div>
-  <div class="tile-bottom"><div class="tv">${v.val}<span class="unit">${v.unit}</span></div><div class="st" style="color:${v.c}">${v.st}</div></div></button>`}
+const XT_LEAF={hr:'red',bp:'magenta',o2:'cyan',tmp:'amber',stp:'green',slp:'violet',fall:'orange',bat:'pink'};
+const XT_NIGHTS=[6.1,7.2,5.4,6.8,7.6,6.3,6.7];
+function xtSpark(k,v){
+ const W=120,H=30;let a=v.series;
+ if(k==='bp')a=a.map(x=>typeof x==='number'?x:parseFloat(x));
+ if(k==='slp'){const mx=9;return `<svg class="xt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${XT_NIGHTS.map((n,i)=>`<rect x="${i*17.5+2}" y="${H-n/mx*H}" width="11" height="${n/mx*H}" rx="3" fill="var(--xl)" opacity="${i===6?1:.38}"/>`).join('')}</svg>`}
+ if(!a||!a.length)return `<svg class="xt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M2 ${H/2}H${W-2}" stroke="var(--xl)" stroke-width="2" stroke-dasharray="1 7" stroke-linecap="round"/><circle cx="${W-4}" cy="${H/2}" r="3.5" fill="var(--xl)"/></svg>`;
+ const mx=Math.max(...a),mn=Math.min(...a),rg=(mx-mn)||1;
+ const pts=a.map((y,i)=>[(i/(a.length-1))*(W-4)+2,H-3-((y-mn)/rg)*(H-8)]);
+ const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ const last=pts[pts.length-1];
+ return `<svg class="xt-spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d} L${W-2} ${H} L2 ${H}Z" fill="var(--xs)"/><path d="${d}" fill="none" stroke="var(--xd)" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${last[0]}" cy="${last[1]}" r="3" fill="var(--xl)" stroke="#fff" stroke-width="1.5"/></svg>`}
+function tile(k){const v=D.vitals[k];const L=XT_LEAF[k]||'cyan';
+ return `<button class="xt" style="--xl:var(--leaf-${L});--xd:var(--leaf-${L}-deep);--xs:var(--leaf-${L}-soft);--xo:var(--on-leaf-${L})" data-go="${k==='slp'?'sleep':k==='fall'?'fall':'tracker'}" data-p="${k}" aria-label="${v.name}, ${v.val} ${v.unit}, ${v.st}">
+  <svg class="xt-leaf" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 78C6 58 4 26 30 2c26 24 24 56 0 76Z"/></svg>
+  <span class="xt-top"><span class="xt-ic">${I(v.icon,'sm')}</span><span class="xt-st"><i></i>${v.st}</span></span>
+  <span class="xt-name">${v.name}</span>
+  <span class="xt-desc">${v.desc}</span>
+  <span class="xt-val">${v.val}<small>${v.unit}</small></span>
+  ${xtSpark(k,v)}</button>`}
 function seg(key,opts){const cur=st.seg[key]??0;return `<div class="seg">${opts.map((o,i)=>`<button class="${i===cur?'on':''}" data-seg="${key}" data-i="${i}">${o}</button>`).join('')}</div>`}
 function chips(key,opts){const cur=st.chip[key]??0;return `<div class="chips">${opts.map((o,i)=>`<button class="chip ${i===cur?'on':''}" data-chip="${key}" data-i="${i}">${o}</button>`).join('')}</div>`}
 const li=(ic,col,t,s='',attrs='',right='')=>`<button class="li" ${attrs}>${ic?`<div class="bub sq" style="width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,${col} 12%,#fff);color:${col}">${I(ic,'sm')}</div>`:''}<div class="grow"><div class="lt">${t}</div>${s?`<div class="ls">${s}</div>`:''}</div>${right}<span class="chev">${I('cr','sm')}</span></button>`;
