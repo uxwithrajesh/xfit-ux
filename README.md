@@ -1,6 +1,6 @@
 # XFit UX — V9.16
 
-Clickable redesign prototype of the XFit caregiver app (Glossy Network Light V9.16: V9.15 plus the vivid animated home banner in the logo colours).
+Clickable redesign prototype of the XFit caregiver app (Glossy Network Light V9.16: V9.15 restyled app-wide in the XFit logo palette — vivid home banner, one button system, leaf-coloured vitals and tabs, light meaningful motion).
 
 Live page: https://uxwithrajesh.github.io/xfit-ux/
 
