@@ -1327,6 +1327,19 @@ body{background:radial-gradient(ellipse at 25% 0%,var(--brand-soft),transparent 
 .grid2>.xt:nth-child(2n) .xt-leaf{animation-delay:-4s}
 @keyframes xtLeaf{0%{transform:rotate(28deg) translate(0,0)}100%{transform:rotate(16deg) translate(-8px,-8px) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.view .card::before,.view .list::before,.xt-leaf{animation:none!important}}
+
+/* ===== V9.16 banner — option B: minimal pastel mesh in logo tints (static, easy to render) ===== */
+.xf-home-stable .xf-home-banner.xf-vivid.xf-vivid,.xf-home-banner.xf-vivid.xf-vivid{
+ background:radial-gradient(120% 90% at 0% 0%,#E6F6F9 0%,transparent 55%),radial-gradient(110% 90% at 100% 0%,#F6E4F0 0%,transparent 55%),
+ radial-gradient(100% 80% at 100% 100%,#FEF7E2 0%,transparent 60%),radial-gradient(100% 80% at 0% 100%,#EEF6E7 0%,transparent 60%),#fff!important;
+ color:var(--logo-ink);box-shadow:0 14px 28px -22px rgba(15,42,30,.5)!important}
+.xf-home-banner.xf-vivid .hdr .muted{color:var(--ink-2)!important}
+.xf-home-banner.xf-vivid .hdr .fw6,.xf-home-banner.xf-vivid .xf-banner-name{color:var(--logo-ink)!important}
+.xf-home-banner.xf-vivid .xf-banner-meta{color:var(--ink-2)!important}
+.xf-home-banner.xf-vivid .xf-banner-action{color:var(--leaf-cyan-deep)!important}
+.xf-home-banner.xf-vivid .hdr .icon-btn{background:#fff!important;border:1px solid #E3E9E5!important;color:var(--logo-ink)!important}
+.xf-home-banner.xf-vivid .hdr img{box-shadow:0 0 0 1px #E3E9E5,0 6px 14px -8px rgba(15,42,30,.35)!important}
+.xf-home-banner.xf-vivid .xf-banner-circle{box-shadow:0 10px 22px -12px rgba(15,42,30,.45)!important}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1617,7 +1630,7 @@ function xfExploreIcon(kind){
 
 const V={};
 V.home=()=>{const p=pat();const v=D.vitals;return `
- <section class="xf-home-banner xf-vivid" aria-label="Patient and wearable overview"><div class="xv-art" aria-hidden="true"><i class="xv-b xv-b1"></i><i class="xv-b xv-b2"></i><i class="xv-b xv-b3"></i><i class="xv-b xv-b4"></i><i class="xv-b xv-b5"></i><svg class="xv-net" viewBox="0 0 390 300" preserveAspectRatio="none"><g fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1"><path d="M18 40 L92 18 L150 62 L236 30 L318 58 L376 22"/></g><g class="xv-dots"><circle cx="18" cy="40" r="2.4" fill="#30B4C9"/><circle cx="92" cy="18" r="2" fill="#FAC00E"/><circle cx="150" cy="62" r="2.2" fill="#E0378C"/><circle cx="236" cy="30" r="2" fill="#71B43A"/><circle cx="318" cy="58" r="2.4" fill="#EE851D"/><circle cx="376" cy="22" r="2" fill="#B41F85"/></g></svg><svg class="xv-fan" viewBox="-70 -72 140 80"><g class="xv-fan-g"><g class="xvl" style="--i:0;transform:rotate(-70.0deg)"><path d="M0 -14 C -16.8 -28.0, -11.76 -48.0, 0 -54 C 11.76 -48.0, 16.8 -28.0, 0 -14Z" fill="#30B4C9"/></g><g class="xvl" style="--i:1;transform:rotate(-50.0deg)"><path d="M0 -14 C -14.28 -25.9, -9.995999999999999 -42.9, 0 -48 C 9.995999999999999 -42.9, 14.28 -25.9, 0 -14Z" fill="#71B43A"/></g><g class="xvl" style="--i:2;transform:rotate(-30.0deg)"><path d="M0 -14 C -16.8 -28.0, -11.76 -48.0, 0 -54 C 11.76 -48.0, 16.8 -28.0, 0 -14Z" fill="#FAC00E"/></g><g class="xvl" style="--i:3;transform:rotate(-10.0deg)"><path d="M0 -14 C -14.28 -25.9, -9.995999999999999 -42.9, 0 -48 C 9.995999999999999 -42.9, 14.28 -25.9, 0 -14Z" fill="#EE851D"/></g><g class="xvl" style="--i:4;transform:rotate(10.0deg)"><path d="M0 -14 C -16.8 -28.0, -11.76 -48.0, 0 -54 C 11.76 -48.0, 16.8 -28.0, 0 -14Z" fill="#EC3537"/></g><g class="xvl" style="--i:5;transform:rotate(30.0deg)"><path d="M0 -14 C -14.28 -25.9, -9.995999999999999 -42.9, 0 -48 C 9.995999999999999 -42.9, 14.28 -25.9, 0 -14Z" fill="#E0378C"/></g><g class="xvl" style="--i:6;transform:rotate(50.0deg)"><path d="M0 -14 C -16.8 -28.0, -11.76 -48.0, 0 -54 C 11.76 -48.0, 16.8 -28.0, 0 -14Z" fill="#B41F85"/></g><g class="xvl" style="--i:7;transform:rotate(70.0deg)"><path d="M0 -14 C -14.28 -25.9, -9.995999999999999 -42.9, 0 -48 C 9.995999999999999 -42.9, 14.28 -25.9, 0 -14Z" fill="#624296"/></g></g></svg><i class="xv-edge"></i></div>
+ <section class="xf-home-banner xf-vivid" aria-label="Patient and wearable overview"><div class="xv-art" aria-hidden="true"><i class="xv-edge"></i></div>
  <div class="hdr" style="padding-bottom:6px"><div class="row" style="gap:10px"><img src="${IMG.logo}" style="width:40px;height:40px;border-radius:12px;background:#fff" alt="XFit"><div><div class="t-sm muted">Hello,</div><div class="fw6 t-md">${D.caregiver.name}</div></div></div>
   <div class="row xf-home-actions" style="gap:6px">${xfBell()}<button class="icon-btn solid" data-go="chatrooms" aria-label="Chat">${I('msg','sm')}</button><button class="icon-btn solid" data-tab="profile">${I('menu','sm')}</button></div></div>
  <div class="xf-banner-pair">
