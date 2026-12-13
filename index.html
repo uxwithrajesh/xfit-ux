@@ -1295,14 +1295,14 @@ body{background:radial-gradient(ellipse at 25% 0%,var(--brand-soft),transparent 
 .tabbar .tab .xn-ic{display:grid;place-items:center;width:28px;height:26px;transition:opacity .2s,transform .25s var(--ease-out)}
 .tabbar .tab .xn-ic .i{width:22px;height:22px}
 .tabbar .tab::after{display:none!important}
-.tabbar .tab.on{justify-content:flex-end;padding-bottom:9px;color:var(--td)!important}
+.tabbar .tab.on{justify-content:flex-end;padding-bottom:9px;color:var(--logo-ink)!important}
 .tabbar .tab.on .xn-ic{opacity:0;transform:translateY(-10px) scale(.6);height:0}
 .tabbar .tab.on .xn-l{font-weight:600}
 .tabbar .tab.on svg{animation:none!important}
 .tabbar .tab:active .xn-ic{transform:scale(.9)}
 .xn-orb{position:absolute;left:0;top:-18px;z-index:2;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
- background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--tl) 78%,#fff),var(--tl) 70%);color:var(--to);
- border:0;box-shadow:0 0 0 2.5px #fff,0 8px 16px -8px var(--tl);will-change:transform}
+ background:#fff;color:var(--logo-ink);
+ border:0;box-shadow:0 0 0 2.5px #fff,0 8px 16px -8px rgba(15,42,30,.45);will-change:transform}
 .xn-orb::before{content:"";position:absolute;inset:-6px;border-radius:50%;will-change:transform;background:conic-gradient(var(--leaf-cyan),var(--leaf-green),var(--leaf-amber),var(--leaf-orange),var(--leaf-red),var(--leaf-pink),var(--leaf-magenta),var(--leaf-violet),var(--leaf-cyan));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));animation:xvSpin 14s linear infinite}
 .xn-orb .i{width:22px;height:22px;animation:xfTabPop .42s var(--ease-spring) both}
 .tabbar .tab:focus-visible{outline:2px solid var(--leaf-cyan-deep);outline-offset:-2px}
