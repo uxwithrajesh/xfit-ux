@@ -1285,6 +1285,56 @@ body{background:radial-gradient(ellipse at 25% 0%,var(--brand-soft),transparent 
 .cp-group .gl::before{content:"";width:9px;height:13px;border-radius:9px 0 9px 0;background:var(--leaf-edge);transform:rotate(45deg)}
 .cp-group:nth-of-type(1) .gl::before{background:var(--leaf-red)}.cp-group:nth-of-type(2) .gl::before{background:var(--leaf-orange)}.cp-group:nth-of-type(3) .gl::before{background:var(--leaf-green)}
 @media(prefers-reduced-motion:reduce){.xt,.xt-leaf,.view .cp{transition:none!important}}
+
+/* ===== V9.16 bottom menu — floating bar with a notch, Home raised in the logo's colours ===== */
+.tabbar{left:12px!important;right:12px!important;bottom:14px!important;height:66px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ display:grid!important;grid-template-columns:1fr 112px 1fr!important;gap:0!important;align-items:end;overflow:visible!important}
+.xn-bg{position:absolute;inset:0;display:flex;filter:drop-shadow(0 10px 18px rgba(15,42,30,.16)) drop-shadow(0 1px 1px rgba(15,42,30,.06));pointer-events:none}
+.xn-bg i{flex:1;background:#fff}
+.xn-bg i:first-child{border-radius:22px 0 0 22px}.xn-bg i:last-child{border-radius:0 22px 22px 0}
+.xn-bg svg{width:120px;height:100%;flex:none;margin:0 -4px;fill:#fff;display:block}
+.xn-side{position:relative;display:grid;grid-template-columns:1fr 1fr;height:66px}
+.tabbar .tab{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px;height:66px;background:none!important;box-shadow:none!important;border-radius:16px;color:#8A9690!important;font-size:10.5px;font-weight:500}
+.tabbar .tab .xn-ic{display:grid;place-items:center;width:40px;height:28px;border-radius:12px;transition:background-color .25s}
+.tabbar .tab .xn-ic .i{width:22px;height:22px}
+.tabbar .tab.on{color:var(--td)!important}
+.tabbar .tab.on .xn-ic{background:var(--ts)}
+.tabbar .tab.on .xn-l{font-weight:600}
+.tabbar .tab.on::after{content:"";position:absolute;top:5px;width:7px;height:10px;border-radius:7px 0 7px 0;background:var(--tl);transform:rotate(45deg);animation:xfTabPop .42s var(--ease-spring) both}
+.tabbar .tab.on svg{animation:xfTabPop .42s var(--ease-spring) both}
+/* the raised Home orb */
+.tabbar .xn-home{justify-content:flex-end;padding-bottom:9px;color:#5E6B64!important;overflow:visible}
+.tabbar .xn-home::after{display:none}
+.xn-orb{position:absolute;left:50%;top:-34px;width:56px;height:56px;margin-left:-28px;border-radius:50%;display:grid;place-items:center;color:#fff;
+ background:radial-gradient(circle at 35% 28%,#2B5A45,var(--logo-ink) 70%);box-shadow:0 12px 22px -10px rgba(15,42,30,.75);transition:transform .25s var(--ease-spring)}
+.xn-orb::before{content:"";position:absolute;inset:-4px;border-radius:50%;z-index:-1;background:conic-gradient(var(--leaf-cyan),var(--leaf-green),var(--leaf-amber),var(--leaf-orange),var(--leaf-red),var(--leaf-pink),var(--leaf-magenta),var(--leaf-violet),var(--leaf-cyan))}
+.xn-orb .i{width:24px;height:24px}
+.tabbar .xn-home.on{color:var(--logo-ink)!important}
+.tabbar .xn-home.on .xn-l{font-weight:600}
+.tabbar .xn-home.on .xn-orb::before{animation:xvSpin 10s linear infinite}
+.tabbar .xn-home:not(.on) .xn-orb{background:#fff;color:var(--logo-ink);box-shadow:0 10px 20px -12px rgba(15,42,30,.55)}
+.tabbar .xn-home:active .xn-orb{transform:scale(.92)}
+.tabbar .tab:focus-visible{outline:2px solid var(--leaf-cyan-deep);outline-offset:-2px}
+.has-tabs .view{bottom:0!important;padding-bottom:112px!important}
+.fab{bottom:104px!important}
+.home-ind{bottom:4px!important;width:110px}
+
+/* ===== V9.16 cards — white, leaf-tipped, with one slow abstract leaf drifting in the corner ===== */
+.view .card,.view .list{background:#fff!important;border:1px solid #E6ECE8!important;border-radius:20px 20px 20px 6px!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ box-shadow:0 8px 22px -18px rgba(15,42,30,.45)!important;position:relative;overflow:hidden;isolation:isolate}
+.view .card{--ca:var(--leaf-cyan)}
+.view .card:nth-of-type(8n+2){--ca:var(--leaf-green)}.view .card:nth-of-type(8n+3){--ca:var(--leaf-amber)}.view .card:nth-of-type(8n+4){--ca:var(--leaf-magenta)}
+.view .card:nth-of-type(8n+5){--ca:var(--leaf-orange)}.view .card:nth-of-type(8n+6){--ca:var(--leaf-violet)}.view .card:nth-of-type(8n+7){--ca:var(--leaf-pink)}.view .card:nth-of-type(8n){--ca:var(--leaf-red)}
+.view .card::before,.view .list::before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:auto!important;right:-26px!important;top:-40px!important;
+ width:92px!important;height:128px!important;border-radius:0 100% 0 100%!important;background:var(--ca,var(--leaf-cyan))!important;opacity:.09!important;filter:none!important;
+ transform:rotate(28deg);animation:xcDrift 11s ease-in-out infinite alternate!important;pointer-events:none}
+.view .list::before{--ca:var(--leaf-green);right:-34px!important;top:auto!important;bottom:-56px!important;animation-duration:14s!important}
+.view .card:nth-of-type(2n)::before{animation-delay:-5s!important}
+@keyframes xcDrift{0%{transform:rotate(28deg) translate(0,0)}100%{transform:rotate(40deg) translate(-10px,12px) scale(1.08)}}
+.xt-leaf{animation:xtLeaf 9s ease-in-out infinite alternate}
+.grid2>.xt:nth-child(2n) .xt-leaf{animation-delay:-4s}
+@keyframes xtLeaf{0%{transform:rotate(28deg) translate(0,0)}100%{transform:rotate(16deg) translate(-8px,-8px) scale(1.1)}}
+@media(prefers-reduced-motion:reduce){.view .card::before,.view .list::before,.xt-leaf,.tabbar .xn-home.on .xn-orb::before,.tabbar .tab.on::after,.tabbar .tab.on svg{animation:none!important}}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1465,8 +1515,11 @@ function render(reset){
  xfProfileIdentity.sync();
 }
 function renderTabs(){
- const t=[['home','home','Home'],['vitals','activity','Vitals'],['carepath','clip','Care Path'],['planner','cal','Planner'],['profile','user','Profile']];
- document.getElementById('tabbar').innerHTML=t.map(([k,ic,l])=>`<button class="tab ${tab===k?'on':''}" data-tab="${k}">${I(ic)}<span>${l}</span></button>`).join('');
+ const side=(k,ic,l)=>`<button class="tab ${tab===k?'on':''}" data-tab="${k}" aria-label="${l}"${tab===k?' aria-current="page"':''}><span class="xn-ic">${I(ic)}</span><span class="xn-l">${l}</span></button>`;
+ document.getElementById('tabbar').innerHTML=`<div class="xn-bg" aria-hidden="true"><i></i><svg viewBox="0 0 120 72" preserveAspectRatio="none"><path d="M0 0H6C17 0 21 5 25 12C32 27 44 35 60 35C76 35 88 27 95 12C99 5 103 0 114 0H120V72H0Z"/></svg><i></i></div>
+  <div class="xn-side">${side('vitals','activity','Vitals')}${side('carepath','clip','Care Path')}</div>
+  <button class="tab xn-home ${tab==='home'?'on':''}" data-tab="home" aria-label="Home"${tab==='home'?' aria-current="page"':''}><span class="xn-orb">${I('home')}</span><span class="xn-l">Home</span></button>
+  <div class="xn-side">${side('planner','cal','Planner')}${side('profile','user','Profile')}</div>`;
 }
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function openSheet(k,p){const s=document.getElementById('sheet');s.className='sheet'+(k==='band'?' band-sheet':'');s.innerHTML='<div class="grab"></div>'+S[k](p);s.classList.add('on');document.getElementById('scrim').classList.add('on')}
