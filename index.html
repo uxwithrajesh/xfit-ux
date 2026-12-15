@@ -1600,6 +1600,31 @@ textarea.inp{height:100px}
 .pcard-check{width:30px;height:30px;flex:none}
 .pcard-radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);flex:none}
 .pcard:not(.on) .pcard-main{opacity:.85}
+
+/* caregivers */
+.pst-ink{background:var(--logo-ink);color:#fff}
+.cg-pat{display:flex;gap:12px;align-items:center;margin:0 16px 4px;padding:12px 14px;background:#fff;border-radius:20px 20px 20px 6px}
+.cg-row{gap:12px}.cg-rm{color:var(--leaf-red-deep);font-size:13px}
+.cg-explain{display:flex;gap:10px;align-items:flex-start;background:var(--leaf-cyan-soft)!important;color:var(--leaf-cyan-deep)}
+.cg-search{gap:10px;justify-content:flex-start}.cg-search input{border:0;outline:0;background:none;flex:1;font:inherit;color:var(--ink);min-width:0}
+.cg-opt{gap:12px}.cg-opt.on{background:var(--leaf-cyan-soft)}.cg-opt .lt{font-size:14px}
+.cg-invite{width:calc(100% - 32px);margin:0 16px 12px;border-radius:18px;background:var(--surface-card);gap:12px}
+.cg-foot{position:sticky;bottom:0;padding:12px 16px 20px;background:linear-gradient(transparent,var(--bg) 30%)}
+.cg-foot .btn[disabled]{opacity:.45}
+.cg-who{display:flex;gap:8px;align-items:center;margin:0 16px 8px;padding:12px;border-radius:18px;background:var(--surface-sunken)}
+.cg-arrow{color:var(--ink-2);display:grid}
+.cg-modes{display:grid;gap:10px;padding:0 16px}
+.cg-mode{display:flex;gap:12px;align-items:center;text-align:left;padding:14px;border-radius:18px;border:1.5px solid var(--line-strong);background:#fff;font:inherit;color:inherit}
+.cg-mode .grow{display:flex;flex-direction:column;gap:2px}.cg-mode .lt{font-weight:600}.cg-mode .ls{font-size:12px;color:var(--ink-2)}
+.cg-mode.on{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--leaf-edge) border-box}
+.cg-mode.dis{opacity:.5}
+.cg-mi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none}
+.cg-warn{display:flex;gap:10px;margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:var(--leaf-red-soft);color:var(--leaf-red-deep);font-size:13px;line-height:1.45}
+.cg-warn b{display:block;margin-bottom:2px}
+.cg-ack{display:flex;gap:10px;align-items:center;margin:12px 20px 2px;font-size:13px;font-weight:500}
+.cg-ack input{position:absolute;opacity:0}.cg-ack input:checked+.cons-box{background:var(--logo-ink);border-color:var(--logo-ink);color:#fff}.cg-ack .cons-box{flex:none}
+.btn[disabled]{opacity:.45;pointer-events:none}
+#cggo:not([disabled]){background:var(--leaf-red)!important;color:#fff!important;border-color:var(--leaf-red)!important}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1771,11 +1796,11 @@ function back(){if(stack.length>1){stack.pop();render(true)}}
 function setTab(t){tab=t;stack=[{v:t}];render(true)}
 function render(reset){
  const cur=stack[stack.length-1];
- const fn=V[cur.v]||V.home;
+ const fn=(!D.patients.length&&!['profile','addPatient','patients','editProfile','chatrooms','chat','workshops','news','article','healthcare'].includes(cur.v))?V.noPatients:(V[cur.v]||V.home);
  const top=stack.length===1;
  document.getElementById('phone').classList.toggle('has-tabs',top);
  document.getElementById('tabbar').style.display=top?'grid':'none';
- document.getElementById('fab').style.display=(top&&['home','vitals'].includes(cur.v))?'grid':'none';
+ document.getElementById('fab').style.display=(top&&D.patients.length&&['home','vitals'].includes(cur.v))?'grid':'none';
  view.innerHTML='<div class="fade">'+fn(cur.p)+'</div>';
  const phone=document.getElementById('phone');phone.classList.toggle('xf-home-stable',cur.v==='home');
  const currentVital=xfCurrentVital(cur);view.classList.toggle('xf-vital-detail',!!currentVital);
@@ -2192,7 +2217,7 @@ V.patientDetail=(i)=>{const p=D.patients[+i];return subHdr('Patient Info',`<butt
  ${(st.seg.pd??0)===0?`<div class="card" style="padding:4px 16px">${[['Gender',p.gender],['Date of Birth','14 Mar 1948'],['Relationship',p.rel],['Disease Type',p.disease],['Language',p.lang],['Mobile Number','+91 98989 89898'],['Location','Narayanguda, Hyderabad 500029']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`
  :(st.seg.pd===1)?`<div class="list">${[['Lab Report','Added on 28 Nov 2026'],['Prescription','Added on 02 Dec 2026'],['Diagnosis','Added on 02 Dec 2026']].map(([a,b])=>li('file','#207785',a,b)).join('')}</div><div class="pad"><button class="btn soft">${I('upload','sm')} Browse File</button></div>`
  :`<div class="card"><div class="row"><img class="watch-thumb watch-thumb--md" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">Assets Assigned</div></div></div></div>`}
- <div class="list">${docOf(p)?li('steth','#4B7827','Doctor & access',docOf(p).name+' · authorised to view & treat',`data-go="doctor" data-p="${i}:${p.doctor}"`):li('steth','#4B7827','Choose a doctor','No doctor yet · authorise access',`data-go="doctors" data-p="${i}"`)}${li('users','#207785','View CareGivers')}${li('pin','#207785','Patient Location','','data-go="location"')}</div>
+ <div class="list">${docOf(p)?li('steth','#4B7827','Doctor & access',docOf(p).name+' · authorised to view & treat',`data-go="doctor" data-p="${i}:${p.doctor}"`):li('steth','#4B7827','Choose a doctor','No doctor yet · authorise access',`data-go="doctors" data-p="${i}"`)}${li('users','#207785','Caregivers',cgList(p).length?`You + ${cgList(p).map(x=>cgOf(x.id).name.split(' ')[0]).join(', ')} · share or hand over`:'Only you · share care or hand over',`data-go="caregivers" data-p="${i}"`)}${li('pin','#207785','Patient Location','','data-go="location"')}</div>
  <div class="pad"><button class="btn danger" data-sheet="unlink" data-p="${i}">Unlink patient</button></div><div style="height:16px"></div>`};
 V.addPatient=(m)=>subHdr(m==='edit'?'Edit Patient':'Add Patient')+`
  <div style="text-align:center;margin:4px 0 16px"><div class="avatar" style="width:84px;height:84px;margin:0 auto">${I('user')}</div><div class="link" style="justify-content:center;margin-top:6px">Profile picture</div></div>
@@ -2276,6 +2301,43 @@ V.chat=()=>subHdr('Telangana Caregivers')+`<div style="padding-top:8px"><div cla
  <div style="position:sticky;bottom:0;padding:10px 16px 16px;background:var(--bg)"><div class="inp ph" style="border-radius:24px">Type a message… <span style="color:var(--brand)">${I('send','sm')}</span></div></div>`;
 
 /* ---------- sheets ---------- */
+/* ===== Caregivers: share care or hand over ===== */
+D.cgPool=[
+ {id:'c1',name:'Ravi Rao',rel:'Son',phone:'+91 98490 22110',city:'Bengaluru',leaf:'violet'},
+ {id:'c2',name:'Lakshmi Devi',rel:'Daughter',phone:'+91 99632 41870',city:'Hyderabad',leaf:'pink'},
+ {id:'c3',name:'Suresh Babu',rel:'Home nurse',phone:'+91 90100 33445',city:'Hyderabad',leaf:'cyan'},
+ {id:'c4',name:'Priya Menon',rel:'Professional caregiver',phone:'+91 97010 88213',city:'Secunderabad',leaf:'green'}];
+D.patients[0].cgs=[{id:'c2',since:'02 Dec 2026'}];D.patients[1].cgs=[];
+const cgOf=id=>D.cgPool.find(c=>c.id===id);
+const cgList=p=>(p.cgs||(p.cgs=[]));
+const meAv=s=>`<span class="dav" style="--dl:var(--leaf-amber);--dd:var(--leaf-amber-deep);--ds:var(--leaf-amber-soft);width:${s}px;height:${s}px;font-size:${Math.round(s*.36)}px">AK</span>`;
+const cgFirst=c=>c.name.split(' ')[0];
+const pFirst=p=>p.name.split(' ')[0];
+const herHis=p=>p.gender==='Female'?'her':'his';
+
+V.caregivers=(i)=>{const p=D.patients[+i];if(!p)return subHdr('Caregivers')+`<div class="empty">${I('users')}<div style="margin-top:8px">This patient is no longer in your list.</div></div>`;const list=cgList(p);
+ return subHdr('Caregivers')+`
+ <div class="cg-pat">${avatar(p,44)}<div class="grow"><div class="fw6">${p.name}</div><div class="t-xs muted">${list.length?`Care shared by ${list.length+1} caregivers`:'Only you care for '+pFirst(p)}</div></div></div>
+ <div class="sec-title"><h3>Who cares for ${pFirst(p)}</h3></div>
+ <div class="list">
+  <div class="li cg-row">${meAv(40)}<div class="grow"><div class="lt">${D.caregiver.name} <span class="t-xs muted" style="font-weight:500">(you)</span></div><div class="ls">Caregiver · ${D.caregiver.phone}</div></div><span class="pst pst-ink">Main caregiver</span></div>
+  ${list.map(x=>{const c=cgOf(x.id);return `<div class="li cg-row">${docAv(c,40)}<div class="grow"><div class="lt">${c.name}</div><div class="ls">${c.rel} · since ${x.since}</div></div><button class="link cg-rm" data-sheet="cgRemove" data-p="${i}:${c.id}" aria-label="Remove ${c.name}">Remove</button></div>`}).join('')}
+ </div>
+ <div class="card cg-explain">${I('info','sm')}<div class="t-xs">Shared caregivers see ${pFirst(p)}’s vitals, alerts, planner and location, and can mark medication. Only the main caregiver can change ${herHis(p)} band, doctor and caregivers.</div></div>
+ <div class="pad" style="display:grid;gap:10px"><button class="btn dark" data-go="cgPick" data-p="${i}">${I('plus','sm')} Add or change caregiver</button></div><div style="height:16px"></div>`};
+
+V.cgPick=(i)=>{const p=D.patients[+i];if(!p)return V.caregivers(i);const q=(st.cgq||'').trim().toLowerCase(),sel=st.cgSel;
+ const shared=new Set(cgList(p).map(x=>x.id));
+ const rows=D.cgPool.filter(c=>!q||(c.name+' '+c.rel+' '+c.phone+' '+c.city).toLowerCase().includes(q));
+ return subHdr('Choose caregiver')+`<div class="pad t-sm muted" style="margin:-4px 0 10px">For ${p.name}</div>
+ <div class="field"><div class="inp cg-search">${I('search','sm')}<input id="cgq" placeholder="Name, phone or city" value="${(st.cgq||'').replace(/"/g,'&quot;')}" oninput="st.cgq=this.value;cgFilter()" aria-label="Search caregivers"></div></div>
+ <div class="list cg-pick">${rows.map(c=>`<button class="li cg-opt${sel===c.id?' on':''}" data-cgsel="${c.id}" aria-pressed="${sel===c.id}">${docAv(c,40)}<div class="grow"><div class="lt">${c.name}</div><div class="ls">${c.rel} · ${c.city}</div>${shared.has(c.id)?`<span class="pst pst-snz" style="margin-top:5px;padding:2px 8px">Already shares care</span>`:''}</div><span class="${sel===c.id?'pcard-check':'pcard-radio'}">${sel===c.id?I('check','sm'):''}</span></button>`).join('')||`<div class="empty" style="padding:24px">${I('search')}<div style="margin-top:8px">No caregiver matches “${st.cgq}”</div></div>`}</div>
+ <button class="li cg-invite" data-sheet="cgInvite" data-p="${i}"><span class="bub sq plan-ic" style="background:var(--leaf-cyan-soft);color:var(--leaf-cyan-deep)">${I('phone','sm')}</span><div class="grow"><div class="lt">Invite by phone</div><div class="ls">Not on XFit yet? Add their name and number</div></div><span class="chev">${I('cr','sm')}</span></button>
+ <div class="cg-foot"><button class="btn brand" ${sel?'':'disabled'} data-sheet="cgConfirm" data-p="${i}">${sel?'Continue with '+cgFirst(cgOf(sel)):'Select a caregiver'}</button></div>`};
+window.cgFilter=()=>{const el=document.getElementById('cgq'),pos=el.selectionStart;render();const n=document.getElementById('cgq');n.focus();n.setSelectionRange(pos,pos)};
+
+V.noPatients=()=>`<div class="hdr"><h1>XFit</h1></div><div class="empty" style="padding:60px 30px">${I('users')}<div class="fw6" style="color:var(--ink);margin-top:10px;font-size:17px">No patients yet</div><div style="margin-top:6px">Add a patient to see their vitals, planner and alerts.</div><button class="btn dark" style="margin-top:18px" data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
+
 const S={};
 S.sos=()=>`<div style="text-align:center;padding:0 20px 6px"><div class="bub" style="width:64px;height:64px;margin:0 auto 10px;background:var(--danger-soft);color:var(--bad)">${I('alert')}</div><h3 style="padding:0">Emergency SOS</h3><div class="sd" style="padding:4px 0 16px">Do you need immediate help for ${pat().name}?</div></div>
  <div class="pad" style="display:grid;gap:10px"><button class="btn" style="background:var(--bad);color:#fff" data-toast="Calling 112">${I('phone','sm')} Call 112</button><button class="btn" style="background:var(--success-soft);color:var(--success)" data-toast="Opening WhatsApp support">${I('msg','sm')} WhatsApp support</button><button class="btn soft" data-close data-go="location">${I('pin','sm')} Share location</button><button class="btn ghost" data-close>Cancel</button></div>`;
@@ -2313,6 +2375,28 @@ S.dose=(arg)=>{const [id,t,ds]=String(arg).split('|');const it=plFind(id);if(!it
  <div class="dose-sub">Not ${W}? Choose a reason</div>
  <div class="dose-why">${reasons.map(r=>`<button class="chip" data-dose="${arg}~missed~${r}">${r}</button>`).join('')}</div>`+edit};
 
+S.cgInvite=(i)=>`<h3>Invite a caregiver</h3><div class="sd">They get an SMS to join XFit and are added to this list.</div>
+ <div class="field"><label for="cgn">Full name</label><input id="cgn" class="inp" placeholder="eg: Ravi Rao" maxlength="40"></div>
+ <div class="field"><label for="cgr">Relationship</label><input id="cgr" class="inp" placeholder="eg: Son, Home nurse" maxlength="30"></div>
+ <div class="field"><label for="cgp">Mobile number</label><input id="cgp" class="inp" inputmode="tel" placeholder="+91 98765 43210" maxlength="16"></div>
+ <div class="ferr" id="cgerr" style="margin:0 20px 8px"></div>
+ <div class="pad" style="display:grid;gap:10px"><button class="btn brand" data-cginvite="${i}">Invite and select</button><button class="btn soft" data-close>Cancel</button></div>`;
+
+S.cgConfirm=(i)=>{const p=D.patients[+i],c=cgOf(st.cgSel);if(!p||!c)return `<h3>Choose a caregiver first</h3><div class="pad"><button class="btn soft" data-close>Close</button></div>`;
+ const already=cgList(p).some(x=>x.id===c.id);const mode=already?'handover':(st.cgMode||'share');const last=D.patients.length===1;
+ const opt=(k,t,d,ic,lf,dis)=>`<button class="cg-mode${mode===k?' on':''}${dis?' dis':''}" ${dis?'disabled':`data-cgmode="${k}" data-p="${i}"`} aria-pressed="${mode===k}"><span class="cg-mi" style="background:var(--leaf-${lf}-soft);color:var(--leaf-${lf}-deep)">${I(ic,'sm')}</span><span class="grow"><span class="lt">${t}</span><span class="ls">${d}</span></span><span class="${mode===k?'pcard-check':'pcard-radio'}">${mode===k?I('check','sm'):''}</span></button>`;
+ return `<div class="cg-who">${avatar(p,40)}<span class="cg-arrow">${I('cr','sm')}</span>${docAv(c,40)}<div class="grow"><div class="fw6">${c.name}</div><div class="t-xs muted">${c.rel} · ${c.phone}</div></div></div>
+ <h3 style="padding-top:4px">How should ${cgFirst(c)} care for ${pFirst(p)}?</h3>
+ <div class="cg-modes">
+  ${opt('share','Share care',already?`${cgFirst(c)} already shares care`:`You both see and care for ${pFirst(p)}. You stay the main caregiver.`,'users','green',already)}
+  ${opt('handover','Hand over completely',`${cgFirst(c)} becomes the main caregiver. You lose access.`,'share','red')}
+ </div>
+ ${mode==='handover'?`<div class="cg-warn">${I('alert','sm')}<div><b>You will lose control of ${p.name}.</b> You won’t see ${herHis(p)} vitals, alerts, planner, location or documents, and can’t manage ${herHis(p)} band, doctor or caregivers. ${cgList(p).filter(x=>x.id!==c.id).length?'Shared caregivers stay with '+pFirst(p)+'. ':''}${docOf(p)?docOf(p).name+' stays as '+herHis(p)+' doctor.':''}${last?` <br><br>${pFirst(p)} is your only patient, so your home screen will be empty until you add one.`:''}</div></div>
+  <label class="cg-ack"><input type="checkbox" id="cgack" onchange="document.getElementById('cggo').disabled=!this.checked"><span class="cons-box">${I('check','xs')}</span><span>I understand I will lose access to ${pFirst(p)}</span></label>`:''}
+ <div class="pad" style="display:grid;gap:10px">${mode==='handover'?`<button class="btn danger" id="cggo" disabled data-cgdo="${i}:handover">Hand over to ${cgFirst(c)}</button>`:`<button class="btn brand" data-cgdo="${i}:share">${I('users','sm')} Share care with ${cgFirst(c)}</button>`}<button class="btn soft" data-close>Cancel</button></div>`};
+
+S.cgRemove=(arg)=>{const [i,id]=String(arg).split(':');const p=D.patients[+i],c=cgOf(id);return `<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Remove ${c.name}?</h3><div class="sd" style="padding:6px 0 16px">${cgFirst(c)} will no longer see or care for ${p.name}. You can add them again later.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-cgrm="${i}:${id}">Remove</button><button class="btn soft" data-close>Cancel</button></div>`};
+
 S.calibrate=()=>`<h3>Calibrate</h3><div class="sd"><b>${pat().name}'s ${pat().band||'band'}.</b> Enter a reference reading for each vital and save it. Every save is stored with a timestamp and used to calibrate device values on the app.</div>
  ${[['Heart Rate','bpm','Last: 74 · 2 Dec, 9:10 am'],['Blood Pressure','mmHg','Last: 126/80 · 2 Dec, 9:12 am'],['Body Temperature','°F','No reading yet'],['SpO₂','%','Last: 96 · 1 Dec, 8:40 pm']].map(([n,u,l])=>`<div class="field"><label>${n} · Unit: ${u}</label><input class="inp" placeholder="${l}"></div>`).join('')}
  <div class="pad"><button class="btn brand" data-close data-toast="Calibration saved">Save</button></div>`;
@@ -2324,6 +2408,20 @@ S.cancelAppt=()=>`<div style="text-align:center;padding:0 20px"><h3 style="paddi
 document.getElementById('phone').addEventListener('click',e=>{
  const el=e.target.closest('button,[data-go],[data-tab]');if(!el)return;
  const d=el.dataset;
+ if(d.cgsel){st.cgSel=d.cgsel;st.cgMode=null;render();return}
+ if(d.cgmode){st.cgMode=d.cgmode;openSheet('cgConfirm',d.p);return}
+ if(d.cginvite!==undefined){const n=document.getElementById('cgn').value.trim(),r=document.getElementById('cgr').value.trim(),ph=document.getElementById('cgp').value.replace(/[^\d+]/g,''),er=document.getElementById('cgerr');
+  const digits=ph.replace(/\D/g,'');
+  if(n.length<2){er.textContent='Enter their name';return}
+  if(digits.length<10||digits.length>12){er.textContent='Enter a valid 10-digit mobile number';return}
+  if(D.cgPool.some(c=>c.phone.replace(/\D/g,'').endsWith(digits.slice(-10)))){er.textContent='This number is already in the list. Select them instead';return}
+  const id='c'+(D.cgPool.length+10);D.cgPool.unshift({id,name:n,rel:r||'Caregiver',phone:'+91 '+digits.slice(-10,-5)+' '+digits.slice(-5),city:'Invited · pending',leaf:'amber'});st.cgSel=id;st.cgq='';closeSheet();render();toast('Invite sent to '+n.split(' ')[0]);return}
+ if(d.cgdo){const [i,mode]=d.cgdo.split(':');const p=D.patients[+i],c=cgOf(st.cgSel);if(!p||!c)return;
+  if(mode==='share'){cgList(p).push({id:c.id,since:'15 Dec 2026'});closeSheet();st.cgSel=null;st.cgMode=null;st.cgq='';back();toast(`${cgFirst(c)} can now see and care for ${pFirst(p)}`);return}
+  const ack=document.getElementById('cgack');if(!ack||!ack.checked)return;
+  D.patients.splice(+i,1);D.pi=Math.min(D.pi>+i?D.pi-1:D.pi===+i?0:D.pi,Math.max(0,D.patients.length-1));
+  closeSheet();st.cgSel=null;st.cgMode=null;st.cgq='';stack=[{v:'home'}];tab='home';render(true);toast(`${p.name} handed over to ${c.name}`);return}
+ if(d.cgrm){const [i,id]=d.cgrm.split(':');const p=D.patients[+i];p.cgs=cgList(p).filter(x=>x.id!==id);closeSheet();render();toast(cgOf(id).name+' removed');return}
  if(d.pday!==undefined){st.pday=+d.pday;render();return}
  if(d.dose){const [key,act,why]=d.dose.split('~');const [id,t,ds]=key.split('|');const it=plFind(id);if(!it){closeSheet();return}
   const k=lk(pat().id,id,t,ds),o={it,t,d:+ds},a=isAct(it),prev=PLOG[k]||{};
