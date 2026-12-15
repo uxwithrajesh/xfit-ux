@@ -2217,7 +2217,7 @@ V.patientDetail=(i)=>{const p=D.patients[+i];return subHdr('Patient Info',`<butt
  ${(st.seg.pd??0)===0?`<div class="card" style="padding:4px 16px">${[['Gender',p.gender],['Date of Birth','14 Mar 1948'],['Relationship',p.rel],['Disease Type',p.disease],['Language',p.lang],['Mobile Number','+91 98989 89898'],['Location','Narayanguda, Hyderabad 500029']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`
  :(st.seg.pd===1)?`<div class="list">${[['Lab Report','Added on 28 Nov 2026'],['Prescription','Added on 02 Dec 2026'],['Diagnosis','Added on 02 Dec 2026']].map(([a,b])=>li('file','#207785',a,b)).join('')}</div><div class="pad"><button class="btn soft">${I('upload','sm')} Browse File</button></div>`
  :`<div class="card"><div class="row"><img class="watch-thumb watch-thumb--md" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">Assets Assigned</div></div></div></div>`}
- <div class="list">${docOf(p)?li('steth','#4B7827','Doctor & access',docOf(p).name+' · authorised to view & treat',`data-go="doctor" data-p="${i}:${p.doctor}"`):li('steth','#4B7827','Choose a doctor','No doctor yet · authorise access',`data-go="doctors" data-p="${i}"`)}${li('users','#207785','Caregivers',cgList(p).length?`You + ${cgList(p).map(x=>cgOf(x.id).name.split(' ')[0]).join(', ')} · share or hand over`:'Only you · share care or hand over',`data-go="caregivers" data-p="${i}"`)}${li('pin','#207785','Patient Location','','data-go="location"')}</div>
+ <div class="list">${docOf(p)?li('steth','#4B7827','Doctor & access',docOf(p).name+' · authorised to view & treat',`data-go="doctor" data-p="${i}:${p.doctor}"`):li('steth','#4B7827','Share with a doctor','No doctor yet · share access to view and treat',`data-go="doctors" data-p="${i}"`)}${li('users','#207785','Caregivers',cgList(p).length?`You + ${cgList(p).map(x=>cgOf(x.id).name.split(' ')[0]).join(', ')} · share or hand over`:'Only you · share care or hand over',`data-go="caregivers" data-p="${i}"`)}${li('pin','#207785','Patient Location','','data-go="location"')}</div>
  <div class="pad"><button class="btn danger" data-sheet="unlink" data-p="${i}">Unlink patient</button></div><div style="height:16px"></div>`};
 V.addPatient=(m)=>subHdr(m==='edit'?'Edit Patient':'Add Patient')+`
  <div style="text-align:center;margin:4px 0 16px"><div class="avatar" style="width:84px;height:84px;margin:0 auto">${I('user')}</div><div class="link" style="justify-content:center;margin-top:6px">Profile picture</div></div>
@@ -2271,7 +2271,7 @@ V.article=()=>subHdr('Article')+`<div class="card"><div class="fw6" style="font-
 
 V.doctors=(pi)=>{pi=+(pi??D.pi);const p=D.patients[pi];const specs=['All',...new Set(D.doctors.map(d=>d.spec))];const f=st.chip.spec??0;
  const list=D.doctors.filter(d=>f===0||d.spec===specs[f]);
- return subHdr('Choose a doctor')+`<div class="pctx"><div class="pctx-b pctx-static">${avatar(p,34)}<span class="pctx-t"><small>Doctor for</small><b>${p.name}</b></span></div></div>
+ return subHdr('Share with a doctor')+`<div class="pctx"><div class="pctx-b pctx-static">${avatar(p,34)}<span class="pctx-t"><small>Doctor for</small><b>${p.name}</b></span></div></div>
  ${chips('spec',specs)}
  <div class="dlist">${list.map(d=>`<button class="dcard" data-go="doctor" data-p="${pi}:${d.id}">${docAv(d,48)}<span class="grow"><span class="dn">${d.name}</span><span class="dsp">${d.spec} · ${d.exp}</span><span class="dl">${I('msg','xs')} ${d.langs}</span><span class="dav-slot"><i></i>Available ${d.slot}</span></span>${p.doctor===d.id?'<span class="tag ok">Current</span>':I('cr','sm')}</button>`).join('')}</div>
  <div class="note pad" style="padding-top:4px">Sample doctors for this prototype.</div><div style="height:16px"></div>`};
@@ -2285,7 +2285,7 @@ V.doctor=(arg)=>{const [pis,did]=String(arg).split(':');const pi=+pis,p=D.patien
  <div class="card cons-card">${opt('view','View health data','Vitals, sleep, falls, location and documents',true)}${opt('treat','Treat','Add prescriptions, medication and follow-ups to the planner')}${opt('contact','Contact caregiver','Messages and calls about care')}</div>
  <div class="pad note" style="margin:-4px 0 12px">${p.name} — or you, as ${p.gender==='Female'?'her':'his'} caregiver — authorises this. You can change or revoke access anytime.</div>
  <div class="pad" style="display:grid;gap:10px">${cur?`<button class="btn brand" data-assign="${pi}:${d.id}">${I('shield','sm')} Update access</button><button class="btn ghost" data-go="doctors" data-p="${pi}">Change doctor</button><button class="btn danger" data-revoke="${pi}">Revoke access</button>`
- :`<button class="btn brand" data-assign="${pi}:${d.id}">${I('shield','sm')} Authorise &amp; assign to ${p.name.split(' ')[0]}</button>`}</div><div style="height:20px"></div>`};
+ :`<button class="btn brand" data-assign="${pi}:${d.id}">${I('share','sm')} Share access with ${d.name.replace('Dr. ','Dr. ').split(' ').slice(0,2).join(' ')}</button>`}</div><div style="height:20px"></div>`};
 V.allVitals=()=>{const p=pat();return subHdr('Health snapshot',`<button class="icon-btn" data-sheet="calibrate" aria-label="Calibrate">${I('sliders','sm')}</button>`)+pctx('Vitals for')+`
  <div class="card"><div class="row"><img class="watch-thumb watch-thumb--sm" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">${p.band?'On since 06:10 · Last signal 2 min ago':'Readings appear once a band is assigned'}</div></div>${p.band?tagFor('Wearing'):''}</div></div>
  ${p.band?`${chips('dur',['Daily','Weekly','Bi-Weekly','Monthly','Quarterly','Annual'])}
@@ -2345,7 +2345,7 @@ S.patients=()=>`<h3>Patients</h3><div class="sd">Choose whose information you're
  <div class="psheet">${D.patients.map((p,i)=>{const d=docOf(p);return `<div class="pcard${i===D.pi?' on':''}">
   <button class="pcard-main" data-pick="${i}" aria-pressed="${i===D.pi}">${avatar(p,44)}<span class="grow"><span class="lt">${p.name}</span><span class="ls">${p.age} yrs · ${p.gender} · ${p.id}</span>${i===D.pi?`<span class="pcard-now">${I('check','xs')} Viewing now</span>`:''}</span>${i===D.pi?`<span class="pcard-check">${I('check','sm')}</span>`:`<span class="pcard-radio" aria-hidden="true"></span>`}</button>
   ${d?`<button class="pdoc" data-close data-go="doctor" data-p="${i}:${d.id}">${docAv(d,34)}<span class="grow"><span class="pdoc-n">${d.name}</span><span class="pdoc-s">${d.spec} · <b>Authorised to view &amp; treat</b></span></span><span class="pdoc-a">Manage</span></button>`
-     :`<button class="pdoc pdoc-empty" data-close data-go="doctors" data-p="${i}"><span class="pdoc-ic">${I('steth','sm')}</span><span class="grow"><span class="pdoc-n">No doctor yet</span><span class="pdoc-s">Choose a doctor and authorise access</span></span><span class="pdoc-a">Choose</span></button>`}
+     :`<button class="pdoc pdoc-empty" data-close data-go="doctors" data-p="${i}"><span class="pdoc-ic">${I('steth','sm')}</span><span class="grow"><span class="pdoc-n">Share with a doctor</span><span class="pdoc-s">No doctor yet · give access to view and treat</span></span><span class="pdoc-a">Share</span></button>`}
  </div>`}).join('')}</div>
  <div class="pad"><button class="btn soft" data-close data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
 S.band=()=>{const p=pat();return p.band?`<div class="sheet-band-hero"><img class="watch-thumb watch-thumb--hero" src="${IMG.watch}" alt="H9 Ultra Care Watch"><h3>${p.band}</h3><div class="sd">Assigned to ${p.name}</div></div>
@@ -2443,7 +2443,7 @@ document.getElementById('phone').addEventListener('click',e=>{
  if(d.assign){const [pi,did]=d.assign.split(':');const p=D.patients[+pi],doc=D.doctors.find(x=>x.id===did);const c={on:'14 Dec 2026'};
   document.querySelectorAll('[data-cons]').forEach(x=>c[x.dataset.cons]=x.checked);const was=p.doctor===did;p.doctor=did;p.consent=c;
   (D.activity[p.id]=D.activity[p.id]||[]).unshift(['Authorised doctor',doc.name+' · 14 Dec 2026','shield','#4B7827']);
-  stack=[stack[0]];render(true);toast(was?'Access updated for '+doc.name:doc.name+' can now view and treat '+p.name.split(' ')[0]);setTimeout(()=>openSheet('patients'),350);return}
+  stack=[stack[0]];render(true);toast(was?'Access updated for '+doc.name:'Shared with '+doc.name+'. They can now view and treat '+p.name.split(' ')[0]);setTimeout(()=>openSheet('patients'),350);return}
  if(d.revoke!==undefined){const p=D.patients[+d.revoke];const n=docOf(p)?.name;p.doctor=null;p.consent=null;stack=[stack[0]];render(true);toast('Access revoked for '+n);setTimeout(()=>openSheet('patients'),350);return}
  if('close' in d)closeSheet();
  if('back' in d)return back();
