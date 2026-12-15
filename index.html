@@ -1588,6 +1588,18 @@ textarea.inp{height:100px}
 .dose-edit{display:flex;align-items:center;gap:6px;margin:10px auto 4px}
 .dose-head .dose-ic .i{color:#0F2A1E}
 @media (max-width:374px){.plan-row>div:first-child{width:50px!important;font-size:11.5px}}
+
+/* patient sheet: selected patient stands out */
+.pcard{transition:box-shadow .2s,transform .2s}
+.pcard.on{border:2px solid transparent!important;background:linear-gradient(#fff,#fff) padding-box,var(--leaf-edge) border-box!important;box-shadow:0 8px 22px rgba(15,42,30,.12)!important}
+.pcard.on .pcard-main{background:var(--leaf-cyan-soft)}
+.pcard.on .pcard-main .lt{font-weight:700;font-size:16px}
+.pcard.on .pcard-main>:first-child{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--leaf-cyan);border-radius:50%}
+.pcard-now{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:6px;padding:3px 9px;border-radius:20px;background:var(--logo-ink);color:#fff;font-size:11px;font-weight:600}
+.pcard-now .i{width:12px;height:12px}
+.pcard-check{width:30px;height:30px;flex:none}
+.pcard-radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--line-strong);flex:none}
+.pcard:not(.on) .pcard-main{opacity:.85}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -2269,7 +2281,7 @@ S.sos=()=>`<div style="text-align:center;padding:0 20px 6px"><div class="bub" st
  <div class="pad" style="display:grid;gap:10px"><button class="btn" style="background:var(--bad);color:#fff" data-toast="Calling 112">${I('phone','sm')} Call 112</button><button class="btn" style="background:var(--success-soft);color:var(--success)" data-toast="Opening WhatsApp support">${I('msg','sm')} WhatsApp support</button><button class="btn soft" data-close data-go="location">${I('pin','sm')} Share location</button><button class="btn ghost" data-close>Cancel</button></div>`;
 S.patients=()=>`<h3>Patients</h3><div class="sd">Choose whose information you're viewing, and manage each patient's doctor.</div>
  <div class="psheet">${D.patients.map((p,i)=>{const d=docOf(p);return `<div class="pcard${i===D.pi?' on':''}">
-  <button class="pcard-main" data-pick="${i}" aria-pressed="${i===D.pi}">${avatar(p,44)}<span class="grow"><span class="lt">${p.name}</span><span class="ls">${p.age} yrs · ${p.gender} · ${p.id}</span></span>${i===D.pi?`<span class="pcard-check">${I('check','sm')}</span>`:''}</button>
+  <button class="pcard-main" data-pick="${i}" aria-pressed="${i===D.pi}">${avatar(p,44)}<span class="grow"><span class="lt">${p.name}</span><span class="ls">${p.age} yrs · ${p.gender} · ${p.id}</span>${i===D.pi?`<span class="pcard-now">${I('check','xs')} Viewing now</span>`:''}</span>${i===D.pi?`<span class="pcard-check">${I('check','sm')}</span>`:`<span class="pcard-radio" aria-hidden="true"></span>`}</button>
   ${d?`<button class="pdoc" data-close data-go="doctor" data-p="${i}:${d.id}">${docAv(d,34)}<span class="grow"><span class="pdoc-n">${d.name}</span><span class="pdoc-s">${d.spec} · <b>Authorised to view &amp; treat</b></span></span><span class="pdoc-a">Manage</span></button>`
      :`<button class="pdoc pdoc-empty" data-close data-go="doctors" data-p="${i}"><span class="pdoc-ic">${I('steth','sm')}</span><span class="grow"><span class="pdoc-n">No doctor yet</span><span class="pdoc-s">Choose a doctor and authorise access</span></span><span class="pdoc-a">Choose</span></button>`}
  </div>`}).join('')}</div>
