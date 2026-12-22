@@ -1650,6 +1650,12 @@ textarea.inp{height:100px}
 .dreq{display:flex;gap:10px;align-items:center;background:var(--leaf-orange-soft)!important;color:var(--leaf-orange-deep)}
 .dreq-pair{display:flex;gap:8px;align-items:center;margin:0 16px 12px;padding:12px;border-radius:18px;background:var(--surface-sunken)}
 .pdoc-wait{color:var(--leaf-orange-deep)}
+
+/* V9.19b: solid bottom edges (no rainbow) on buttons and the Home patient/watch card */
+.btn.brand,.btn.dark{background:var(--logo-ink) linear-gradient(var(--leaf-cyan),var(--leaf-cyan)) left bottom/100% 3px no-repeat!important}
+.bt-cta{background:var(--logo-ink) linear-gradient(var(--leaf-cyan),var(--leaf-cyan)) left bottom/100% 3px no-repeat!important}
+.hero-navy{background-image:linear-gradient(var(--leaf-cyan),var(--leaf-cyan))!important}
+.xf-vivid .xv-edge,.xv-edge{background:var(--leaf-cyan)!important;animation:none!important}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
