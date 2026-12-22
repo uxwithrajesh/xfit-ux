@@ -1635,8 +1635,8 @@ textarea.inp{height:100px}
 .xt-stale-note{display:flex;gap:8px;align-items:center;margin-top:10px;padding:9px 12px;border-radius:14px;background:#F1F4F2;color:#4C5C55;font-size:12px}
 
 /* V9.19: solid rings on Home (no gradients) */
-.xn-orb::before{background:var(--leaf-cyan)!important;animation:none!important}
-.xf-vivid .xf-banner-circle::before,.xf-banner-circle::before{background:var(--leaf-cyan)!important;animation:none!important}
+.xn-orb::before{background:var(--leaf-cyan-deep)!important;animation:none!important}
+.xf-vivid .xf-banner-circle::before,.xf-banner-circle::before{background:var(--leaf-cyan-deep)!important;animation:none!important}
 .xf-vivid .xf-banner-circle{background:#fff!important}
 /* charts */
 .range-head{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px;font-size:13px;color:var(--ink)}
@@ -1652,10 +1652,85 @@ textarea.inp{height:100px}
 .pdoc-wait{color:var(--leaf-orange-deep)}
 
 /* V9.19b: solid bottom edges (no rainbow) on buttons and the Home patient/watch card */
-.btn.brand,.btn.dark{background:var(--logo-ink) linear-gradient(var(--leaf-cyan),var(--leaf-cyan)) left bottom/100% 3px no-repeat!important}
-.bt-cta{background:var(--logo-ink) linear-gradient(var(--leaf-cyan),var(--leaf-cyan)) left bottom/100% 3px no-repeat!important}
-.hero-navy{background-image:linear-gradient(var(--leaf-cyan),var(--leaf-cyan))!important}
-.xf-vivid .xv-edge,.xv-edge{background:var(--leaf-cyan)!important;animation:none!important}
+.btn.brand,.btn.dark{background:var(--logo-ink) linear-gradient(var(--leaf-cyan-deep),var(--leaf-cyan-deep)) left bottom/100% 3px no-repeat!important}
+.bt-cta{background:var(--logo-ink) linear-gradient(var(--leaf-cyan-deep),var(--leaf-cyan-deep)) left bottom/100% 3px no-repeat!important}
+.hero-navy{background-image:linear-gradient(var(--leaf-cyan-deep),var(--leaf-cyan-deep))!important}
+.xf-vivid .xv-edge,.xv-edge{background:var(--leaf-cyan-deep)!important;animation:none!important}
+
+/* V9.20 period bar, date picker, abnormal tiles, battery */
+.pbar{display:flex;align-items:center;gap:8px;margin:0 16px 12px}
+.pbar-a{width:40px;height:40px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface-card);display:grid;place-items:center;color:var(--ink);flex:none}
+.pbar-a[disabled]{opacity:.35}
+.pbar-l{flex:1;height:40px;border-radius:14px;border:1px solid var(--line-strong);background:var(--surface-card);display:flex;align-items:center;justify-content:center;gap:8px;font:600 13.5px/1 inherit;color:var(--ink);min-width:0}
+.pbar-l span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vcal-head{display:flex;align-items:center;justify-content:space-between;padding:0 20px 10px}
+.vcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:0 16px}
+.vcal-w{text-align:center;font-size:11px;color:var(--ink-3);font-weight:600;padding:4px 0}
+.vcal-d{height:40px;border-radius:12px;border:0;background:var(--surface-sunken);font:600 14px/1 inherit;color:var(--ink)}
+.vcal-d.today{box-shadow:inset 0 0 0 1.5px var(--leaf-cyan-deep)}.vcal-d.on{background:var(--logo-ink);color:#fff}.vcal-d[disabled]{background:none;color:var(--ink-3);opacity:.5}
+.exc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px 12px}
+.exc-tile{background:#fff;border-radius:18px;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--leaf-orange) 40%,#fff)}
+.exc-tile.bad{border-color:color-mix(in srgb,var(--leaf-red) 45%,#fff)}
+.exc-val{display:inline-block;font-size:22px;font-weight:700;line-height:1.1;color:var(--leaf-orange-deep);background:var(--leaf-orange-soft);padding:4px 10px;border-radius:12px}
+.exc-tile.bad .exc-val{color:var(--leaf-red-deep);background:var(--leaf-red-soft)}
+.exc-lab{font-size:13px;font-weight:600;margin-top:8px;color:var(--ink)}
+.exc-when{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--ink-3);margin-top:4px}
+.today-line{display:flex;align-items:center;gap:6px;margin:0 20px 10px;font-size:12.5px;color:var(--ink-2);font-weight:500}
+.band-bat .bat-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--leaf-green-soft);color:var(--leaf-green-deep)}
+.vsync.spin .i{animation:vspin .9s linear infinite}@keyframes vspin{to{transform:rotate(360deg)}}
+
+/* watch card: battery % beside the status (like the patient's age line) */
+.xf-home-banner .xf-wearing{justify-content:flex-start!important;flex-wrap:wrap!important;row-gap:1px!important;column-gap:4px!important}
+.xf-home-banner .xf-bat{display:flex;flex-basis:100%;align-items:center;gap:4px;color:var(--leaf-green-deep);font-weight:600;white-space:nowrap}
+.xf-bat .i{width:13px;height:13px;flex:none}
+.xf-bat.low{color:var(--leaf-red-deep)}
+
+/* V9.20c — consistency: solid headers, one selected style */
+.phone .view .sub-hdr,.view .sub-hdr{background:#F3F6F4!important;box-shadow:0 1px 0 rgba(15,42,30,.07)}
+/* bottom menu: selected item = solid cyan orb, white icon, bold cyan label */
+.xn-orb{background:var(--leaf-cyan-deep)!important;color:#fff!important;box-shadow:0 0 0 3px #fff,0 8px 18px -6px rgba(32,119,133,.5)!important}
+.xn-orb::before{display:none!important}
+.xn-orb .i{color:#fff!important}
+.tabbar .tab.on .xn-l{color:var(--leaf-cyan-deep)!important;font-weight:700!important}
+/* selectable cards/options: solid cyan border + light cyan background (no gradient borders) */
+.pcard.on,.cg-mode.on{border:2px solid var(--leaf-cyan-deep)!important;background:var(--leaf-cyan-soft)!important;box-shadow:0 8px 20px -10px rgba(32,119,133,.35)!important}
+.pcard.on .pcard-main{background:transparent!important}
+.cg-opt.on{box-shadow:inset 0 0 0 2px var(--leaf-cyan-deep);border-radius:16px}
+.pcard-check,.cg-mode .pcard-check,.cg-opt .pcard-check{background:var(--leaf-cyan-deep)!important;color:#fff!important;border-radius:50%;display:grid;place-items:center}
+
+/* ===== V9.20d — consistency pass (one rule per pattern) =====
+   Selected tab / chip / segment / date / vital link : ink fill, white text
+   Selected card / option / thumbnail               : deep cyan border + cyan tint
+   Toggle on, radio on, check                       : deep cyan
+   Secondary button                                 : cyan tint, deep cyan text
+   Destructive                                      : red tint, red text (SOS call stays solid red)
+   Tags / labels                                    : soft tint + deep text (no solid pills)
+   Text greys: ink-2 #46534D, muted #66726C · Lines: #E3E9E5 (dividers) / #D5DED9 (controls) */
+.seg button.on,.seg .on{background:var(--logo-ink)!important;color:#fff!important;box-shadow:none!important}
+.xf-vital-link.on{background:var(--logo-ink)!important;color:#fff!important;border-color:var(--logo-ink)!important}
+.xf-vital-link.on .i{color:#fff!important}
+.chip:not(.on){border-color:#D5DED9!important;color:#46534D!important}
+.xf-today-thumbs button[aria-pressed="true"]{border-color:var(--leaf-cyan-deep)!important;background:var(--leaf-cyan-soft)!important}
+.plsw.on{background:var(--leaf-cyan-deep)!important}
+.btn.ghost{background:var(--leaf-cyan-soft)!important;color:var(--leaf-cyan-deep)!important;border:0!important}
+.btn.ghost.danger-t{background:var(--leaf-red-soft)!important;color:var(--leaf-red-deep)!important}
+.sheet .btn[style*="#EEF6E7"],.sheet .btn.wa{background:var(--leaf-cyan-soft)!important;color:var(--leaf-cyan-deep)!important}
+.pst-ink{background:var(--leaf-cyan-soft)!important;color:var(--leaf-cyan-deep)!important}
+.pcard-now{background:var(--leaf-cyan-soft)!important;color:var(--leaf-cyan-deep)!important}
+.pcard-radio{border-color:#8A9690!important}
+/* one set of greys */
+.muted,.t-xs.muted,.t-sm.muted,.xt-st--stale,.xt--stale .xt-val{color:#66726C}
+.tabbar .tab:not(.on) .xn-l,.tabbar .tab:not(.on) .xn-ic{color:#66726C!important}
+.pbar-a,.pbar-l,.stepper button,.daypick button{border-color:#D5DED9!important}
+.li,.kv,.list>*{border-color:#E3E9E5}
+.ds,.msg{background-image:none!important}
+
+.list,.list>.li,.card .kv,.icon-btn:not(.solid),.pdoc,.pctx-b{border-color:#E3E9E5!important}
+.inp,input.inp,textarea.inp,select.inp,.field input,.field select,.field textarea{border-color:#D5DED9!important}
+
+.phone .view .card,.phone .view .list,.phone .sheet .card,.phone .sheet .list{border-color:#E3E9E5!important}
+.phone .view .icon-btn,.phone .sheet .icon-btn,.phone .sub-hdr .icon-btn{border-color:#E3E9E5!important}
+.phone .cg-mode:not(.on),.phone .pcard:not(.on){border-color:#D5DED9!important}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1832,13 +1907,13 @@ const xfAlerts=[{id:'hr',title:'Heart rate needs review',body:'1 heart-rate excu
 const xfRead=new Set();
 const xfUnread=()=>xfAlerts.filter(a=>!xfRead.has(a.id)).length;
 function xfBell(){const n=xfUnread();return `<button class="icon-btn solid xf-notify" data-go="notifications" aria-label="Notifications${n?', '+n+' unread':''}">${I('bell','sm')}${n?`<span class="xf-notify-count">${n}</span>`:''}</button>`}
-const xfVitalOrder=['hr','hrv','bp','o2','tmp','met','str','stp','slp','ssc','fall','bat'];
+const xfVitalOrder=['hr','hrv','bp','o2','tmp','met','str','stp','slp','ssc','fall'];
 function xfCurrentVital(cur=stack[stack.length-1]){return cur.v==='tracker'&&xfVitalOrder.includes(cur.p)?cur.p:cur.v==='sleep'?'slp':cur.v==='fall'?'fall':null;}
 function xfVitalNav(k){return `<div class="xf-vital-nav" aria-label="Browse vital readings"><div class="xf-vital-strip" aria-label="Vital metrics">${xfVitalOrder.map(id=>`<button class="xf-vital-link ${id===k?'on':''}" data-vital="${id}" ${id===k?'aria-current="page"':''} style="--metric:${D.vitals[id].c}">${I(D.vitals[id].icon,'xs')}<span>${D.vitals[id].name}</span></button>`).join('')}</div></div></div>`;}
 function xfGoVital(k){if(!xfVitalOrder.includes(k)||!xfCurrentVital()||xfCurrentVital()===k)return;stack[stack.length-1]=k==='slp'?{v:'sleep'}:k==='fall'?{v:'fall'}:{v:'tracker',p:k};render(true);}
 function xfStepVital(dir){const k=xfCurrentVital();if(k)xfGoVital(xfVitalOrder[xfVitalOrder.indexOf(k)+dir]);}
 
-function go(v,p){stack.push({v,p});render(true)}
+function go(v,p){if(['tracker','sleep','fall'].includes(v)&&!(stack.at(-1)&&['tracker','sleep','fall'].includes(stack.at(-1).v))){st.vdate=null;st.calm=null}stack.push({v,p});render(true)}
 function back(){if(stack.length>1){stack.pop();render(true)}}
 function setTab(t){tab=t;stack=[{v:t}];render(true)}
 function render(reset){
@@ -1909,30 +1984,23 @@ const rnd=(seed)=>{let x=Math.sin(seed*9301+49297)*233280;return x-Math.floor(x)
 const kSeed=k=>[...k].reduce((a,c)=>a+c.charCodeAt(0),0);
 const SDAYS={'2025-12-8':2480,'2025-12-9':2950};
 const dkey=d=>`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-const numSeries=v=>v.series.map(x=>typeof x==='number'?x:parseFloat(x));
+const numSeries=v=>(v.series||[]).map(x=>typeof x==='number'?x:parseFloat(x));
 /* one value per calendar day (daily avg; daily total for steps); null for the future */
 function dayVal(k,d){if(d>PT&&!sameD(d,PT))return null;const v=D.vitals[k],s=numSeries(v);
  if(k==='stp'){if(sameD(d,PT))return s.reduce((a,b)=>a+b,0);if(SDAYS[dkey(d)])return SDAYS[dkey(d)];return Math.round(1700+rnd(kSeed(k)+d.getTime()/864e5)*1900)}
+ if(k==='slp'){const N=[6.1,7.2,5.4,6.8,7.6,6.3,6.7],i=N.length-1-Math.round((PT-d)/864e5);if(i>=0)return N[i];return +(5.2+rnd(kSeed(k)+d.getTime()/864e5)*2.6).toFixed(1)}
  if(k==='ssc'){const i=v.nights.length-1-Math.round((PT-d)/864e5);if(i>=0)return v.nights[i][1];return Math.round(50+rnd(kSeed(k)+d.getTime()/864e5)*32)}
  const avg=s.reduce((a,b)=>a+b,0)/s.length;if(sameD(d,PT))return avg;
  const amp={hr:.06,hrv:.14,bp:.04,o2:.012,tmp:.004,met:.2,str:.22,bat:.15}[k]??.06;
  return avg*(1+(rnd(kSeed(k)+d.getTime()/864e5)-.5)*2*amp)}
-function hourly(k,d){const base=numSeries(D.vitals[k]);if(sameD(d,PT))return base;const tot=dayVal(k,d);if(k!=='stp')return base;const sum=base.reduce((a,b)=>a+b,0)||1;return base.map(x=>Math.round(x*tot/sum))}
+function hourly(k,d){const base=numSeries(D.vitals[k]);if(sameD(d,PT))return base;const tot=dayVal(k,d);if(tot==null)return base.map(()=>null);if(k!=='stp'){const av=base.reduce((a,b)=>a+b,0)/base.length;return base.map(x=>x*tot/av)}const sum=base.reduce((a,b)=>a+b,0)||1;return base.map(x=>Math.round(x*tot/sum))}
 const avgOf=a=>{const b=a.filter(x=>x!=null);return b.length?b.reduce((x,y)=>x+y,0)/b.length:null};
 /* buckets for the selected range: {title, labels(ticks), pts:[{l, v, d?}], unitNote} */
-function rangeData(k,r,day){const v=D.vitals[k],steps=k==='stp';
- if(r===0){const d=day||PT,h=hourly(k,d);return {day:d,title:`${sameD(d,PT)?'Today · ':''}${WD[d.getDay()]}, ${fmtD(d)} 2026`,pts:h.map((x,i)=>({l:['6 AM','','','','','','12 PM','','','','','','6 PM','','','','','','12 AM','','','','','','6 AM'][i],v:x})),ticks:['6 AM','12 PM','6 PM','12 AM','6 AM'],note:steps?'Steps in each hour, 6 AM to 6 AM.':'Average of each hour’s readings, 6 AM to 6 AM.',hourly:true}}
- if(r===1||r===2){const start=r===1?addD(PT,-((PT.getDay()+6)%7)):new Date(2025,11,1),n=r===1?7:14;const pts=[...Array(n)].map((_,i)=>{const d=addD(start,i);return {l:r===1?`${WD[d.getDay()]} ${d.getDate()}`:String(d.getDate()),v:dayVal(k,d),d}});
-  return {title:`${fmtD(start)} – ${fmtD(addD(start,n-1))} 2026`,pts,note:steps?'Total steps each day. Tap a day to open it.':'Daily average for each day.'+(pts.some(p=>p.v==null)?' Days still to come are empty.':''),daily:true}}
- if(r===3){const wk=[[1,7],[8,14],[15,21],[22,28],[29,31]];return {title:'December 2026 · by week',pts:wk.map(([a,b])=>{const vals=[...Array(b-a+1)].map((_,i)=>dayVal(k,new Date(2025,11,a+i)));return {l:`${a}–${b}`,v:avgOf(vals)}}),note:(steps?'Average steps per day in each week.':'Average for each week.')+' Weeks still to come are empty.'}}
- if(r===4){const s0=new Date(2025,8,29);const pts=[...Array(14)].map((_,i)=>{const a=addD(s0,i*7);const vals=[...Array(7)].map((_,j)=>dayVal(k,addD(a,j)));return {l:i%4===0?MON[addD(a,3).getMonth()]:'',full:`${fmtD(a)} – ${fmtD(addD(a,6))}`,v:avgOf(vals)}});return {title:'Oct – Dec 2026 · by week',pts,note:steps?'Average steps per day in each week.':'Average for each week.'}}
- const pts=MON.map((m,i)=>{const days=new Date(2025,i+1,0).getDate();const vals=[...Array(days)].map((_,j)=>dayVal(k,new Date(2025,i,j+1)));return {l:m[0],full:m,v:avgOf(vals)}});
- return {title:'Jan – Dec 2026 · by month',pts,note:(steps?'Average steps per day in each month.':'Monthly average.')+' Months still to come are empty.'}}
-const fmtV=(k,x)=>x==null?'—':k==='stp'?Math.round(x).toLocaleString('en-IN'):(k==='tmp'||k==='met')?x.toFixed(1):k==='bp'?`${Math.round(x)}/${Math.round(x*.635)}`:String(Math.round(x));
-const axisV=(k,x)=>k==='stp'?(x>=1000?(x/1000).toFixed(x%1000?1:0)+'k':String(x)):(k==='tmp'||k==='met')?(+x).toFixed(1):String(Math.round(x));
+const fmtV=(k,x)=>x==null?'—':k==='slp'?`${Math.floor(x)}h ${String(Math.round((x%1)*60)).padStart(2,'0')}m`:k==='stp'?Math.round(x).toLocaleString('en-IN'):(k==='tmp'||k==='met')?x.toFixed(1):k==='bp'?`${Math.round(x)}/${Math.round(x*.635)}`:String(Math.round(x));
+const axisV=(k,x)=>k==='slp'?x+'h':k==='stp'?(x>=1000?(x/1000).toFixed(x%1000?1:0)+'k':String(x)):(k==='tmp'||k==='met')?(+x).toFixed(1):String(Math.round(x));
 function niceTicks(mn,mx,n=4){if(mn===mx){mn-=1;mx+=1}const raw=(mx-mn)/(n-1),p=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(m=>m*p).find(s=>s>=raw);const lo=Math.floor(mn/st)*st,hi=Math.ceil(mx/st)*st;const t=[];for(let x=lo;x<=hi+st/2;x+=st)t.push(+x.toFixed(6));return t}
-const YAXIS=new Set(['hr','hrv','bp','o2','tmp','met','str','stp','ssc']);
-function vChart(k,data,color){const W=330,H=176,yAx=YAXIS.has(k),L=yAx?34:4,R=4,T=10,B=24,iw=W-L-R,ih=H-T-B;const bars=k==='stp'||k==='ssc'||(!data.hourly&&data.pts.length<=14&&k==='met');
+const YAXIS=new Set(['slp','hr','hrv','bp','o2','tmp','met','str','stp','ssc']);
+function vChart(k,data,color){const W=330,H=176,yAx=YAXIS.has(k),L=yAx?34:4,R=4,T=10,B=24,iw=W-L-R,ih=H-T-B;const bars=k==='stp'||k==='ssc'||k==='slp'||(!data.hourly&&data.pts.length<=14&&k==='met');
  const vals=data.pts.map(p=>p.v).filter(x=>x!=null);let mn=Math.min(...vals),mx=Math.max(...vals);if(bars||k==='stp')mn=0;
  const ticks=yAx?niceTicks(mn,mx):[mn,mx];const lo=ticks[0],hi=ticks[ticks.length-1]||1;const y=x=>T+ih-(x-lo)/((hi-lo)||1)*ih;
  const n=data.pts.length,step=iw/n,id='vg'+k+n;
@@ -1949,6 +2017,49 @@ function rangeStats(k,data){const vals=data.pts.map(p=>p.v).filter(x=>x!=null);i
   return [['Lowest',fmtV(k,Math.min(...vals))],['Avg / day',fmtV(k,avgOf(vals))],['Highest',fmtV(k,Math.max(...vals))]]}
  return [['Min',fmtV(k,Math.min(...vals))],['Avg',fmtV(k,avgOf(vals))],['Max',fmtV(k,Math.max(...vals))]]}
 function stepDays(sel){const start=addD(PT,-((PT.getDay()+6)%7));return `<div class="datestrip step-days" role="tablist" aria-label="Choose a day">${[...Array(7)].map((_,i)=>{const d=addD(start,i),fut=d>PT&&!sameD(d,PT),on=sameD(d,sel);return `<button class="ds ${on?'on':''} ${sameD(d,PT)?'today':''}" ${fut?'disabled aria-disabled="true"':`data-sday="${d.getDate()}"`} role="tab" aria-selected="${on}" aria-label="${WD[d.getDay()]} ${fmtD(d)}${fut?', no data yet':''}"><div class="d1">${WD[d.getDay()]}</div><div class="d2">${d.getDate()}</div><i class="ds-dot ${fut?'':dayVal('stp',d)>=2610?'ok':''}"></i></button>`}).join('')}</div>`}
+
+/* ===== V9.20 — period navigation (‹ date ›), date picker, abnormal tiles ===== */
+const DSTART=new Date(2025,0,1); /* data starts 1 Jan 2026 (app calendar) */
+const YR=d=>d.getFullYear()+1;   /* the app's calendar layout is offset one year from the label shown */
+const monStart=d=>addD(d,-((d.getDay()+6)%7));
+const futureD=d=>d>PT&&!sameD(d,PT);
+function periodOf(r,a){/* returns {start,end,label} for the range containing anchor a */
+ if(r===0)return {start:a,end:a,label:`${sameD(a,PT)?'Today · ':''}${WD[a.getDay()]}, ${fmtD(a)} ${YR(a)}`};
+ if(r===1){const s=monStart(a),e=addD(s,6);return {start:s,end:e,label:`${fmtD(s)} – ${fmtD(e)} ${YR(e)}`}}
+ if(r===2){const e=addD(monStart(a),6),s=addD(e,-13);return {start:s,end:e,label:`${fmtD(s)} – ${fmtD(e)} ${YR(e)}`}}
+ if(r===3){const s=new Date(a.getFullYear(),a.getMonth(),1),e=new Date(a.getFullYear(),a.getMonth()+1,0);return {start:s,end:e,label:`${['January','February','March','April','May','June','July','August','September','October','November','December'][s.getMonth()]} ${YR(s)}`}}
+ if(r===4){const q=Math.floor(a.getMonth()/3),s=new Date(a.getFullYear(),q*3,1),e=new Date(a.getFullYear(),q*3+3,0);return {start:s,end:e,label:`${MON[q*3]} – ${MON[q*3+2]} ${YR(s)}`}}
+ const s=new Date(a.getFullYear(),0,1),e=new Date(a.getFullYear(),11,31);return {start:s,end:e,label:String(YR(s))}}
+function shiftAnchor(r,a,dir){if(r===0)return addD(a,dir);if(r===1)return addD(a,7*dir);if(r===2)return addD(a,14*dir);
+ const m=r===3?1:r===4?3:12;const x=new Date(a.getFullYear(),a.getMonth()+m*dir,1);return x}
+function canShift(r,a,dir){const n=periodOf(r,shiftAnchor(r,a,dir));return dir>0?!futureD(n.start):n.end>=DSTART}
+const vAnchor=()=>st.vdate?new Date(st.vdate):PT;
+function rangeData(k,r,a){a=a||PT;const v=D.vitals[k],steps=k==='stp',P=periodOf(r,a);
+ if(r===0){const h=hourly(k,a);return {day:a,title:P.label,pts:h.map(x=>({v:x})),ticks:['6 AM','12 PM','6 PM','12 AM','6 AM'],note:steps?'Steps in each hour, 6 AM to 6 AM.':'Average of each hour’s readings, 6 AM to 6 AM.',hourly:true}}
+ if(r===1||r===2){const n=r===1?7:14;const pts=[...Array(n)].map((_,i)=>{const d=addD(P.start,i);return {l:r===1?`${WD[d.getDay()]} ${d.getDate()}`:String(d.getDate()),v:dayVal(k,d),d}});
+  return {title:P.label,pts,note:(steps?'Total steps each day. Tap a day to open it.':'Daily average for each day.')+(pts.some(p=>p.v==null)?' Days still to come are empty.':''),daily:true}}
+ if(r===3){const last=P.end.getDate(),wk=[];for(let a0=1;a0<=last;a0+=7)wk.push([a0,Math.min(last,a0+6)]);
+  return {title:P.label+' · by week',pts:wk.map(([x,y])=>{const vals=[...Array(y-x+1)].map((_,i)=>dayVal(k,new Date(P.start.getFullYear(),P.start.getMonth(),x+i)));return {l:`${x}–${y}`,full:`${x} – ${y} ${MON[P.start.getMonth()]}`,v:avgOf(vals)}}),note:(steps?'Average steps per day in each week.':'Average for each week.')+(futureD(P.end)?' Weeks still to come are empty.':'')}}
+ if(r===4){const s0=monStart(P.start);const nW=Math.ceil((P.end-s0)/864e5/7+.01);const pts=[...Array(nW)].map((_,i)=>{const w=addD(s0,i*7);const vals=[...Array(7)].map((_,j)=>{const d=addD(w,j);return d<P.start||d>P.end?null:dayVal(k,d)});return {l:(i===0||w.getDate()<=7)?MON[addD(w,3).getMonth()]:'',full:`${fmtD(w)} – ${fmtD(addD(w,6))}`,v:avgOf(vals)}});
+  return {title:P.label+' · by week',pts,note:steps?'Average steps per day in each week.':'Average for each week.'}}
+ const pts=MON.map((m,i)=>{const days=new Date(P.start.getFullYear(),i+1,0).getDate();const vals=[...Array(days)].map((_,j)=>{const d=new Date(P.start.getFullYear(),i,j+1);return d<DSTART?null:dayVal(k,d)});return {l:m[0],full:m,v:avgOf(vals)}});
+ return {title:P.label+' · by month',pts,note:(steps?'Average steps per day in each month.':'Monthly average.')+(futureD(P.end)?' Months still to come are empty.':'')}}
+function periodBar(k,r){const a=vAnchor(),P=periodOf(r,a);const back=canShift(r,a,-1),fwd=canShift(r,a,1);
+ return `<div class="pbar" role="group" aria-label="Choose period"><button class="pbar-a" data-vshift="-1" ${back?'':'disabled'} aria-label="Previous ${['day','week','two weeks','month','quarter','year'][r]}">${I('cl','sm')}</button>
+ <button class="pbar-l" data-sheet="vcal" data-p="${k}" aria-label="${P.label}. Pick a date">${I('cal','xs')}<span>${P.label}</span></button>
+ <button class="pbar-a" data-vshift="1" ${fwd?'':'disabled'} aria-label="Next ${['day','week','two weeks','month','quarter','year'][r]}">${I('cr','sm')}</button></div>`}
+/* abnormal readings for a day: today's real list, otherwise derived from the day's data */
+const EXT={hr:[[100,'Above 100 bpm','bpm',1],[50,'Below 50 bpm','bpm',-1]],bp:[[140,'Systolic above 140','mmHg',1]],o2:[[92,'Low oxygen','%',-1]],tmp:[[100.4,'Fever flag','°F',1]],hrv:[[20,'Low HRV','ms',-1]],str:[[60,'High stress','/ 100',1]]};
+function excFor(k,d){const v=D.vitals[k];if(sameD(d,PT))return v.excursions.map(([t,s,l])=>{const m=s.match(/\(([^)]+)\)/)||s.match(/[—-]\s*([\d.]+\s*%?)/);let val=m?m[1]:'',lab=s.replace(/\s*\([^)]*\)/,'').replace(/\s*[—-]\s*[\d.]+\s*%?/,'');return {d,t,val,lab,l}});
+ const rules=EXT[k];if(!rules||futureD(d))return [];const r0=rnd(kSeed(k)*7+d.getTime()/864e5);if(r0>.3)return [];
+ const [th,lab,u,dir]=rules[0];const x=dir>0?th+Math.round(2+r0*20)/(k==='tmp'?10:1):th-Math.round(1+r0*8)/(k==='tmp'?10:1);
+ const hh=Math.floor(rnd(kSeed(k)+d.getDate())*24),mm=Math.floor(rnd(d.getDate()*3+kSeed(k))*60);
+ return [{d,t:`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`,val:`${k==='tmp'?x.toFixed(1):Math.round(x)}${u==='/ 100'?'':' '+u}`,lab,l:'warn'}]}
+function excTiles(k,r){const a=vAnchor(),P=periodOf(r,a);const out=[];for(let d=new Date(P.start);d<=P.end&&out.length<40;d=addD(d,1)){if(d<DSTART)continue;if(futureD(d))break;out.push(...excFor(k,d))}
+ out.reverse();const show=out.slice(0,6);
+ return `<div class="sec-title"><h3>Abnormal readings</h3>${out.length?`<span class="t-xs muted">${out.length} in this ${['day','week','two weeks','month','quarter','year'][r]}</span>`:''}</div>
+ ${out.length?`<div class="exc-grid">${show.map(e=>`<div class="exc-tile ${e.l==='bad'?'bad':''}"><div class="exc-val">${e.val||'—'}</div><div class="exc-lab">${e.lab}</div><div class="exc-when">${I('clock','xs')} ${r===0?'':`${WD[e.d.getDay()]} ${fmtD(e.d)} · `}${e.t}</div></div>`).join('')}</div>${out.length>6?`<div class="note pad" style="margin-top:-4px">Showing the latest 6 of ${out.length}.</div>`:''}`
+ :`<div class="card"><div class="row" style="color:var(--ok)">${I('check','sm')}<span class="t-sm">No readings outside the set range ${r===0?(sameD(a,PT)?'today':'on this day'):'in this period'}</span></div></div>`}`}
 
 function lineChart(series,color,h=150){
  const w=330,pad=6,mx=Math.max(...series),mn=Math.min(...series),rg=(mx-mn)||1;
@@ -2042,7 +2153,7 @@ V.home=()=>{const p=pat();const v=D.vitals;return `
   ${p.band?`<button class="xf-banner-device" data-sheet="band" aria-label="${p.band}, watch settings and sync">
    <span class="xf-banner-circle xf-device-circle"><img class="watch-thumb xf-banner-watch" src="${IMG.watch}" alt="H9 Ultra Care Watch"><i class="xf-cbadge" aria-hidden="true">${I('refresh','xs')}</i></span>
    <span class="xf-banner-name">${p.band}</span>
-   <span class="xf-banner-meta xf-wearing"><span class="xf-banner-dot"></span>Wearing</span>
+   <span class="xf-banner-meta xf-wearing"><span class="xf-banner-dot"></span>Wearing<span class="xf-bat" aria-label="Battery ${p.bat??64} percent">${I('battery','xs')}${p.bat??64}%</span></span>
   </button>`:`<button class="xf-banner-device xf-banner-unassigned" data-sheet="band" aria-label="No band assigned, view details">
    <span class="xf-banner-circle xf-device-circle">${I('watch')}</span>
    <span class="xf-banner-name">No band</span>
@@ -2079,31 +2190,38 @@ V.vitals=()=>{const p=pat();return `
  <div class="grid2">${['hr','bp','o2','tmp','stp','slp','fall','bat'].map(tile).join('')}</div>
  <div class="card"><div class="row"><div class="bub soft">${I('sliders','sm')}</div><div style="flex:1"><div class="fw6">Calibrate</div><div class="t-xs muted">Enter a reference reading to calibrate device values</div></div><button class="btn soft sm" data-sheet="calibrate">Open</button></div></div>`};
 
-V.tracker=(k)=>{const v=D.vitals[k];if(!pat().band)return subHdr(v.name)+pctx('Readings for')+noBand();
- const night=k==='ssc',fixed=k==='bat';const opts=night?RANGES.slice(1):RANGES;const ck=night?'durN':'dur';const r=fixed?0:(night?1:0)+Math.min(st.chip[ck]??0,opts.length-1);
- const sd=k==='stp'&&r===0?new Date(2025,11,st.sday||10):null;const data=rangeData(k,r,sd);const isToday=!sd||sameD(sd,PT);
- const big=k==='stp'&&sd?fmtV(k,dayVal(k,sd)):v.val;
- return subHdr(v.name)+pctx('Readings for')+`
- ${fixed?'':chips(ck,opts)}
- ${k==='stp'&&r===0?stepDays(sd):''}
- <div class="card tracker-hero"><div class="tracker-top"><div class="tracker-mini">${xfMotion(k)}</div><div class="tracker-meta">${tagFor(v.st)}${v.range?`<div class="t-xs muted" style="margin-top:6px">${v.range}</div>`:''}</div></div><div class="tracker-big">${big}<span class="unit">${v.unit}</span></div><div class="t-sm muted tracker-sub">${k==='stp'&&sd?(isToday?'Today so far · '+v.ago:`Total on ${WD[sd.getDay()]}, ${fmtD(sd)}`):v.nights?'Last night':'Latest reading'}${v.ago&&!v.nights&&k!=='stp'?' · '+v.ago:''}</div>${v.st==='Stale'?`<div class="xt-stale-note">${I('clock','sm')}<span>No new reading for ${v.ago.replace(' ago','')}. Check that ${pat().name.split(' ')[0]} is wearing the band.</span></div>`:''}
-  ${k==='stp'&&sd?`<div class="step-goal"><div class="row between t-xs"><span class="muted">vs 7-day average</span><b>${Math.round(dayVal(k,sd)/2610*100)}%</b></div><div class="prog" style="margin-top:6px"><i style="width:${Math.min(100,Math.round(dayVal(k,sd)/2610*100))}%;background:var(--leaf-green)"></i></div></div>`:''}
+V.tracker=(k)=>{const v=D.vitals[k];const sync=`<button class="icon-btn vsync" data-vsync="${k}" aria-label="Sync ${v.name}">${I('refresh','sm')}</button>`;if(!pat().band)return subHdr(v.name)+pctx('Readings for')+noBand();
+ const night=k==='ssc';const opts=night?RANGES.slice(1):RANGES;const ck=night?'durN':'dur';const r=(night?1:0)+Math.min(st.chip[ck]??0,opts.length-1);
+ const a=vAnchor(),data=rangeData(k,r,a),isToday=sameD(a,PT),daySel=r===0;
+ const dayFig=daySel&&!isToday?dayVal(k,a):null;
+ const big=dayFig!=null?fmtV(k,dayFig):v.val;
+ const sub=daySel&&!isToday?(k==='stp'?`Total on ${WD[a.getDay()]}, ${fmtD(a)}`:`Average on ${WD[a.getDay()]}, ${fmtD(a)}`):k==='stp'&&daySel?'Today so far · '+v.ago:v.nights?'Last night':'Latest reading · '+v.ago;
+ return subHdr(v.name,sync)+pctx('Readings for')+`
+ ${chips(ck,opts)}
+ ${periodBar(k,r)}
+ <div class="card tracker-hero"><div class="tracker-top"><div class="tracker-mini">${xfMotion(k)}</div><div class="tracker-meta">${tagFor(v.st)}${v.range?`<div class="t-xs muted" style="margin-top:6px">${v.range}</div>`:''}</div></div><div class="tracker-big">${big}<span class="unit">${v.unit}</span></div><div class="t-sm muted tracker-sub">${sub}</div>${v.st==='Stale'&&isToday?`<div class="xt-stale-note">${I('clock','sm')}<span>No new reading for ${v.ago.replace(' ago','')}. Check that ${pat().name.split(' ')[0]} is wearing the band.</span></div>`:''}
+  ${k==='stp'&&daySel?`<div class="step-goal"><div class="row between t-xs"><span class="muted">vs 7-day average</span><b>${Math.round(dayVal(k,a)/2610*100)}%</b></div><div class="prog" style="margin-top:6px"><i style="width:${Math.min(100,Math.round(dayVal(k,a)/2610*100))}%;background:var(--leaf-green)"></i></div></div>`:''}
   <div class="range-head"><b>${data.title}</b>${YAXIS.has(k)?`<span class="t-xs muted">${v.su||v.unit}</span>`:''}</div>
   <div>${vChart(k,data,v.c)}</div>
   <div class="note" style="margin-top:6px">${data.note}</div></div>
- <div class="card"><div class="stats3">${(r===0&&k!=='stp'?v.stats:rangeStats(k,data)).map(([a,b])=>`<div><div class="k">${a}</div><div class="v">${b}</div><div class="t-xs muted">${k==='stp'&&a==='Busiest hour'?'':v.su}</div></div>`).join('')}</div></div>
- ${r===0&&v.extra.length&&isToday?`<div class="card">${v.extra.map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`:''}
- ${r===0&&isToday?`<div class="sec-title"><h3>Abnormal excursions</h3></div>
- <div class="card">${v.excursions.length?v.excursions.map(([t,s,l])=>`<div class="alert-row"><span class="dotc" style="background:${l==='warn'?'var(--warn)':'var(--bad)'}"></span><div style="flex:1">${s}</div><span class="muted t-xs">${t}</span></div>`).join(''):`<div class="row" style="color:var(--ok)">${I('check','sm')}<span class="t-sm">No readings outside the set range today</span></div>`}</div>`:''}
- ${r===0&&!night?`<div class="sec-title"><h3>Hourly summary</h3></div>
- <div class="card" style="padding:6px 16px">${[['6am – 12pm',0],['12pm – 6pm',6],['6pm – 12am',12],['12am – 6am',18]].map(([w,s0])=>{const a=data.pts.slice(s0,s0+6).map(p=>p.v);return k==='stp'?`<div class="kv"><span>${w}</span><span class="t-sm"><b>${fmtV(k,a.reduce((x,y)=>x+y,0))}</b> steps</span></div>`:`<div class="kv"><span>${w}</span><span class="t-sm">${fmtV(k,Math.min(...a))} · <b>${fmtV(k,avgOf(a))}</b> · ${fmtV(k,Math.max(...a))}</span></div>`}).join('')}${k==='stp'?'':'<div class="note" style="padding:2px 0 10px">Min · Avg · Max</div>'}</div>`
- :r>0?`<div class="sec-title"><h3>${night&&r===1?'Night by night':'Breakdown'}</h3></div><div class="card" style="padding:6px 16px">${data.pts.map(p=>`<div class="kv${p.v==null?' kv-off':''}"><span>${p.d?`${WD[p.d.getDay()]}, ${fmtD(p.d)}`:p.full||p.l}</span><span class="t-sm">${p.v==null?'No data yet':`<b>${fmtV(k,p.v)}</b> ${night?'· '+(p.v>=80?'Good':p.v>=60?'Fair':'Low'):v.su}`}</span></div>`).join('')}</div>`:''}
+ <div class="card"><div class="stats3">${(daySel&&isToday&&k!=='stp'?v.stats:rangeStats(k,data)).map(([x,y])=>`<div><div class="k">${x}</div><div class="v">${y}</div><div class="t-xs muted">${k==='stp'&&x==='Busiest hour'?'':v.su}</div></div>`).join('')}</div></div>
+ ${daySel&&isToday&&v.extra.length?`<div class="card">${v.extra.map(([x,y])=>`<div class="kv"><span>${x}</span><span>${y}</span></div>`).join('')}</div>`:''}
+ ${excTiles(k,r)}
+ ${daySel&&!night?`<div class="sec-title"><h3>Hourly summary</h3></div>
+ <div class="card" style="padding:6px 16px">${[['6am – 12pm',0],['12pm – 6pm',6],['6pm – 12am',12],['12am – 6am',18]].map(([w,s0])=>{const q=data.pts.slice(s0,s0+6).map(p=>p.v);return k==='stp'?`<div class="kv"><span>${w}</span><span class="t-sm"><b>${fmtV(k,q.reduce((x,y)=>x+y,0))}</b> steps</span></div>`:`<div class="kv"><span>${w}</span><span class="t-sm">${fmtV(k,Math.min(...q))} · <b>${fmtV(k,avgOf(q))}</b> · ${fmtV(k,Math.max(...q))}</span></div>`}).join('')}${k==='stp'?'':'<div class="note" style="padding:2px 0 10px">Min · Avg · Max</div>'}</div>`
+ :!daySel?`<div class="sec-title"><h3>${night&&r===1?'Night by night':'Breakdown'}</h3></div><div class="card" style="padding:6px 16px">${data.pts.map(p=>`<div class="kv${p.v==null?' kv-off':''}"><span>${p.d?`${WD[p.d.getDay()]}, ${fmtD(p.d)}`:p.full||p.l}</span><span class="t-sm">${p.v==null?'No data':`<b>${fmtV(k,p.v)}</b> ${night?'· '+(p.v>=80?'Good':p.v>=60?'Fair':'Low'):v.su}`}</span></div>`).join('')}</div>`:''}
  <div style="height:16px"></div>`};
 V.sleep=()=>{const comp=[['Deep Sleep',44,'#624296'],['Fragmented Sleep',24,'#9A86C0'],['Lounging',14,'#C9BEDC'],['Active',10,'#FAC00E'],['No signal',8,'#e9eeeb']];
  const nights=[6.1,7.2,5.4,6.8,7.6,6.3,6.7],days=['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
  if(!pat().band)return subHdr('Sleep')+pctx('Sleep for')+noBand();
- return subHdr('Sleep',`<button class="icon-btn" data-toast="Sleep analysis refreshed">${I('refresh','sm')}</button>`)+pctx('Sleep for')+`
- <div class="card hero-navy sleep-hero"><div class="tracker-top"><div class="tracker-mini sleep-mini">${xfMotion('slp')}</div><div class="sleep-score" style="position:relative;width:86px;height:86px"><svg viewBox="0 0 86 86" width="86" height="86"><circle cx="43" cy="43" r="36" fill="none" stroke="var(--surface-card)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="var(--vital-sleep)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${2*Math.PI*36*.82} 999" transform="rotate(-90 43 43)"/></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="fw6" style="font-size:18px">82%</div><div style="font-size:9px" class="muted">continuity</div></div></div></div></div><div class="tracker-big sleep-big">6h 42<span class="unit" style="color:var(--ink-3)">m</span></div><div class="t-sm muted tracker-sub">Night of Tue 9 Dec · asleep · 10:48 PM – 6:12 AM</div>
+ const r=Math.min(st.chip.dur??0,5),a=vAnchor();const head=subHdr('Sleep',`<button class="icon-btn vsync" data-vsync="slp" aria-label="Sync sleep">${I('refresh','sm')}</button>`)+pctx('Sleep for')+chips('dur',RANGES)+periodBar('slp',r);
+ if(r>0){const data=rangeData('slp',r,a);const vals=data.pts.map(p=>p.v).filter(x=>x!=null);const inR=vals.filter(x=>x>=7&&x<=9).length;
+  return head+`<div class="card tracker-hero"><div class="range-head" style="margin-top:0"><b>${data.title}</b><span class="t-xs muted">hours</span></div>${vChart('slp',data,'var(--leaf-violet)')}<div class="note" style="margin-top:6px">${data.note.replace('Daily average for each day','Sleep for each night').replace('Average for each week','Average night in each week').replace('Monthly average','Average night in each month')} Goal 7–9 h.</div></div>
+  <div class="card"><div class="stats3">${[['Shortest',vals.length?fmtV('slp',Math.min(...vals)):'—'],['Average',vals.length?fmtV('slp',avgOf(vals)):'—'],['Longest',vals.length?fmtV('slp',Math.max(...vals)):'—']].map(([x,y])=>`<div><div class="k">${x}</div><div class="v" style="font-size:17px">${y}</div></div>`).join('')}</div>${data.daily?`<div class="note" style="margin-top:8px">${inR} of ${vals.length} nights within 7–9 h</div>`:''}</div>
+  <div class="sec-title"><h3>Breakdown</h3></div><div class="card" style="padding:6px 16px">${data.pts.map(p=>`<div class="kv${p.v==null?' kv-off':''}"><span>${p.d?`${WD[p.d.getDay()]}, ${fmtD(p.d)}`:p.full||p.l}</span><span class="t-sm">${p.v==null?'No data':`<b>${fmtV('slp',p.v)}</b>`}</span></div>`).join('')}</div><div style="height:12px"></div>`}
+ const nightOf=addD(a,-1),hrs=dayVal('slp',a);
+ return head+`
+ <div class="card hero-navy sleep-hero"><div class="tracker-top"><div class="tracker-mini sleep-mini">${xfMotion('slp')}</div><div class="sleep-score" style="position:relative;width:86px;height:86px"><svg viewBox="0 0 86 86" width="86" height="86"><circle cx="43" cy="43" r="36" fill="none" stroke="var(--surface-card)" stroke-width="9"/><circle cx="43" cy="43" r="36" fill="none" stroke="var(--vital-sleep)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${2*Math.PI*36*.82} 999" transform="rotate(-90 43 43)"/></svg><div style="position:absolute;inset:0;display:grid;place-items:center;text-align:center"><div><div class="fw6" style="font-size:18px">82%</div><div style="font-size:9px" class="muted">continuity</div></div></div></div></div><div class="tracker-big sleep-big">${Math.floor(hrs)}h ${String(Math.round((hrs%1)*60)).padStart(2,"0")}<span class="unit" style="color:var(--ink-3)">m</span></div><div class="t-sm muted tracker-sub">Night of ${WD[nightOf.getDay()]} ${fmtD(nightOf)} · asleep${sameD(a,PT)?' · 10:48 PM – 6:12 AM':''}</div>
   <div class="row" style="gap:8px;margin-top:14px;flex-wrap:wrap;justify-content:center"><span class="tag">1 major · 1 nap</span><span class="tag">Woke ~2 times</span><span class="tag">Median HR 61 bpm</span></div></div>
  <div class="card"><div class="fw6" style="margin-bottom:10px">Where the night went</div>
   <div style="display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px">${comp.map(([n,p,c])=>`<i style="flex:${p};background:${c}"></i>`).join('')}</div>
@@ -2116,10 +2234,10 @@ V.sleep=()=>{const comp=[['Deep Sleep',44,'#624296'],['Fragmented Sleep',24,'#9A
  <div class="list">${li('clock','#624296','Hourly 24h log','Dominant state per hour')}${li('heart','#D01416','Personal sleep-HR baseline','Grade B · 12 nights used')}</div>
  <div class="card" style="background:var(--surface)"><div class="row" style="align-items:flex-start;gap:10px;color:var(--ink2)">${I('info','sm')}<div class="note"><b>About this estimate</b><br>Estimated sleep/wake continuity from wearable movement and HR. Not EEG sleep stages; not a clinical diagnosis.</div></div></div><div style="height:12px"></div>`};
 
-V.fall=()=>!pat().band?subHdr('Fall Detection')+pctx('Fall alerts for')+noBand():subHdr('Fall Detection')+pctx('Fall alerts for')+`
- <div class="card" style="text-align:center;padding:24px 16px"><div class="bub" style="width:64px;height:64px;margin:0 auto;background:var(--success-soft);color:var(--ok)">${I('shield')}</div><div class="fw6 t-md" style="margin-top:12px">No falls detected today</div><div class="t-sm muted" style="margin-top:4px">A fall alert includes the time and the last-known location.</div></div>
+V.fall=()=>!pat().band?subHdr('Fall Detection')+pctx('Fall alerts for')+noBand():subHdr('Fall Detection',`<button class="icon-btn vsync" data-vsync="fall" aria-label="Sync fall detection">${I('refresh','sm')}</button>`)+pctx('Fall alerts for')+chips('dur',RANGES)+periodBar('fall',Math.min(st.chip.dur??0,5))+(()=>{const r=Math.min(st.chip.dur??0,5),P=periodOf(r,vAnchor());const FA=new Date(2025,10,18);const n=(FA>=P.start&&FA<=P.end)?1:0;const when=r===0?(sameD(vAnchor(),PT)?'today':'on this day'):'in this period';return `
+ <div class="card" style="text-align:center;padding:24px 16px"><div class="bub" style="width:64px;height:64px;margin:0 auto;background:${n?'var(--leaf-red-soft)':'var(--leaf-green-soft)'};color:${n?'var(--leaf-red-deep)':'var(--leaf-green-deep)'}">${I(n?'alert':'shield')}</div><div class="fw6 t-md" style="margin-top:12px">${n?'1 fall detected '+when:'No falls detected '+when}</div>`})()+`<div class="t-sm muted" style="margin-top:4px">A fall alert includes the time and the last-known location.</div></div>
  ${mapCard()}
- <div class="sec-title"><h3>Recent alerts</h3></div>
+ <div class="sec-title"><h3>Recent alerts</h3><span class="t-xs muted">Last 30 days</span></div>
  <div class="card"><div class="alert-row"><span class="dotc" style="background:var(--bad)"></span><div style="flex:1"><div class="fw6">Fall alert</div><div class="t-xs muted">Bathroom · inside geofence · reviewed</div></div><span class="t-xs muted">18 Nov, 6:42 AM</span></div></div><div style="height:12px"></div>`;
 function mapCard(){return `<div class="card flush" style="overflow:hidden"><svg viewBox="0 0 358 190" style="width:100%;display:block;background:#e9eeeb">
  ${Array.from({length:9},(_,i)=>`<line x1="${i*45}" y1="0" x2="${i*45-40}" y2="190" stroke="#fff" stroke-width="${i%3?4:9}"/>`).join('')}${Array.from({length:5},(_,i)=>`<line x1="0" y1="${i*45+10}" x2="358" y2="${i*45+30}" stroke="#fff" stroke-width="${i%2?4:8}"/>`).join('')}
@@ -2416,8 +2534,8 @@ V.doctor=(arg)=>{const [pis,did]=String(arg).split(':');const pi=+pis,p=D.patien
  :p.doctor&&p.doctor!==d.id?(docReqOf(p)?`<button class="btn soft" disabled>${docReqOf(p).to===d.id?'Change already requested':'A doctor change is already pending'}</button><div class="note" style="text-align:center">Track or cancel it in Appointments.</div>`:`<button class="btn brand" data-sheet="docReq" data-p="${pi}:${d.id}">${I('refresh','sm')} Request change to ${d.name.split(' ').slice(0,2).join(' ')}</button><div class="note" style="text-align:center">${docOf(p).name} stays ${pFirst(p)}’s doctor until ${d.name.split(' ').slice(0,2).join(' ')} accepts.</div>`):`<button class="btn brand" data-assign="${pi}:${d.id}">${I('share','sm')} Share access with ${d.name.replace('Dr. ','Dr. ').split(' ').slice(0,2).join(' ')}</button>`}</div><div style="height:20px"></div>`};
 V.allVitals=()=>{const p=pat();return subHdr('Health snapshot',`<button class="icon-btn" data-sheet="calibrate" aria-label="Calibrate">${I('sliders','sm')}</button>`)+pctx('Vitals for')+`
  <div class="card"><div class="row"><img class="watch-thumb watch-thumb--sm" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">${p.band?'On since 06:10 · Last signal 2 min ago':'Readings appear once a band is assigned'}</div></div>${p.band?tagFor('Wearing'):''}</div></div>
- ${p.band?`${chips('dur',['Daily','Weekly','Bi-Weekly','Monthly','Quarterly','Annual'])}
- <div class="grid2">${['hr','hrv','bp','o2','tmp','met','str','stp','slp','ssc','fall','bat'].map(tile).join('')}</div>`:noBand()}
+ ${p.band?`<div class="today-line">${I('cal','xs')} Today · Wed, 10 Dec 2026 · latest readings</div>
+ <div class="grid2">${['hr','hrv','bp','o2','tmp','met','str','stp','slp','ssc','fall'].map(tile).join('')}</div>`:noBand()}
  <div class="card"><div class="row"><div class="bub soft">${I('sliders','sm')}</div><div style="flex:1"><div class="fw6">Calibrate</div><div class="t-xs muted">Enter a reference reading to calibrate device values</div></div><button class="btn soft sm" data-sheet="calibrate">Open</button></div></div>`};
 V.myActivities=()=>{const a=D.activity[pat().id]||[];return subHdr('My Activities')+pctx('Activity for')+(a.length?`<div class="list">${a.map(x=>li(x[2],x[3],x[0],x[1])).join('')}</div>`:`<div class="empty">No activity for ${pat().name} yet.</div>`)};
 V.cycle=()=>pat().gender!=='Female'?subHdr('Cycle')+pctx('Cycle for')+`<div class="empty">${xfExploreIcon('cycle')}<div style="margin-top:8px">Cycle tracking is available for female patients.</div></div>`:subHdr('Cycle')+pctx('Cycle for')+`<div class="card" style="text-align:center;padding:24px 16px"><div class="xf-cycle-detail">${xfExploreIcon('cycle')}</div><div class="fw6 t-md" style="margin-top:12px">Turn on cycle tracking</div><div class="t-sm muted" style="margin-top:4px">Cycle tracking is available for a female patient.</div></div>
@@ -2468,7 +2586,7 @@ V.noPatients=()=>`<div class="hdr"><h1>XFit</h1></div><div class="empty" style="
 
 const S={};
 S.sos=()=>`<div style="text-align:center;padding:0 20px 6px"><div class="bub" style="width:64px;height:64px;margin:0 auto 10px;background:var(--danger-soft);color:var(--bad)">${I('alert')}</div><h3 style="padding:0">Emergency SOS</h3><div class="sd" style="padding:4px 0 16px">Do you need immediate help for ${pat().name}?</div></div>
- <div class="pad" style="display:grid;gap:10px"><button class="btn" style="background:var(--bad);color:#fff" data-toast="Calling 112">${I('phone','sm')} Call 112</button><button class="btn" style="background:var(--success-soft);color:var(--success)" data-toast="Opening WhatsApp support">${I('msg','sm')} WhatsApp support</button><button class="btn soft" data-close data-go="location">${I('pin','sm')} Share location</button><button class="btn ghost" data-close>Cancel</button></div>`;
+ <div class="pad" style="display:grid;gap:10px"><button class="btn" style="background:var(--bad);color:#fff" data-toast="Calling 112">${I('phone','sm')} Call 112</button><button class="btn soft" data-toast="Opening WhatsApp support">${I('msg','sm')} WhatsApp support</button><button class="btn soft" data-close data-go="location">${I('pin','sm')} Share location</button><button class="btn ghost" data-close>Cancel</button></div>`;
 S.patients=()=>`<h3>Patients</h3><div class="sd">Choose whose information you're viewing, and manage each patient's doctor.</div>
  <div class="psheet">${D.patients.map((p,i)=>{const d=docOf(p);return `<div class="pcard${i===D.pi?' on':''}">
   <button class="pcard-main" data-pick="${i}" aria-pressed="${i===D.pi}">${avatar(p,44)}<span class="grow"><span class="lt">${p.name}</span><span class="ls">${p.age} yrs · ${p.gender} · ${p.id}</span>${i===D.pi?`<span class="pcard-now">${I('check','xs')} Viewing now</span>`:''}</span>${i===D.pi?`<span class="pcard-check">${I('check','sm')}</span>`:`<span class="pcard-radio" aria-hidden="true"></span>`}</button>
@@ -2477,10 +2595,10 @@ S.patients=()=>`<h3>Patients</h3><div class="sd">Choose whose information you're
  </div>`}).join('')}</div>
  <div class="pad"><button class="btn soft" data-close data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
 S.band=()=>{const p=pat();return p.band?`<div class="sheet-band-hero"><img class="watch-thumb watch-thumb--hero" src="${IMG.watch}" alt="H9 Ultra Care Watch"><h3>${p.band}</h3><div class="sd">Assigned to ${p.name}</div></div>
- <div class="card"><div class="kv"><span>Status</span>${tagFor('Wearing')}</div><div class="kv"><span>Worn for</span><span>9h 20m</span></div><div class="kv"><span>Battery</span><span>64%</span></div><div class="kv"><span>Last sync</span><span>12 min ago</span></div></div>
+ <div class="card"><div class="kv"><span>Status</span>${tagFor('Wearing')}</div><div class="kv"><span>Worn for</span><span>9h 20m</span></div></div><div class="card band-bat"><div class="row between"><div class="row" style="gap:10px"><span class="bat-ic">${I('battery','sm')}</span><div><div class="fw6">Battery 64%</div><div class="t-xs muted">About 1 day 6 h left · last charged today 06:05</div></div></div>${tagFor('Good')}</div><div class="prog" style="margin-top:10px"><i style="width:64%;background:var(--leaf-green)"></i></div><div class="t-xs muted" style="margin-top:6px">We’ll alert you when it drops below 20%.</div></div><div class="card"><div class="kv"><span>Last sync</span><span>12 min ago</span></div></div>
  <div class="pad" style="display:grid;gap:10px"><button class="btn dark" data-toast="Saved 214 readings. Sleep nights: 1">${I('refresh','sm')} Sync H9Ultra</button><button class="btn ghost" data-toast="Scanning for 8 seconds">${I('search','sm')} Scan for band</button></div>`
  :`<div class="empty">${I('watch')}<div class="fw6" style="color:var(--ink);margin-top:10px">This patient has no band assigned.</div></div>`};
-S.plDel=id=>{const it=plFind(id);return `<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Delete ${it.name}?</h3><div class="sd" style="padding:6px 0 16px">Reminders stop for ${pat().name}. Past records stay in the history. To stop it for a while instead, pause it.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-pldel="${id}">Delete</button>${it.paused?'':`<button class="btn ghost" data-plpause="${id}" data-from="form">Pause instead</button>`}<button class="btn soft" data-close>Cancel</button></div>`};
+S.plDel=id=>{const it=plFind(id);if(!it)return `<h3>Item not found</h3><div class="sd">It may have been deleted already.</div><div class="pad"><button class="btn soft" data-close>Close</button></div>`;return `<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Delete ${it.name}?</h3><div class="sd" style="padding:6px 0 16px">Reminders stop for ${pat().name}. Past records stay in the history. To stop it for a while instead, pause it.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-pldel="${id}">Delete</button>${it.paused?'':`<button class="btn ghost" data-plpause="${id}" data-from="form">Pause instead</button>`}<button class="btn soft" data-close>Cancel</button></div>`};
 S.plDiscard=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Discard changes?</h3><div class="sd" style="padding:6px 0 16px">What you entered will be lost.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-pldiscard>Discard</button><button class="btn soft" data-close>Keep editing</button></div>`;
 
 S.dose=(arg)=>{const [id,t,ds]=String(arg).split('|');const it=plFind(id);if(!it)return `<h3>Not available</h3><div class="sd">This item was removed.</div><div class="pad"><button class="btn soft" data-close>Close</button></div>`;
@@ -2537,6 +2655,13 @@ S.docReqInfo=(pi)=>{const p=D.patients[+pi],rq=docReqOf(p);if(!rq)return `<h3>No
  <div class="card" style="margin:0 16px 12px;padding:4px 14px">${[['Status','Waiting for doctor'],['Requested',rq.on],['Reason',rq.reason],...(rq.note?[['Note',rq.note]]:[]),['Current doctor',cur?cur.name+' (until accepted)':'—']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>
  <div class="note pad" style="margin-top:-4px">${d.name} reviews this in the doctor app. You’ll get a notification when they respond.</div>
  <div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-dreqcancel="${pi}">Cancel request</button><button class="btn soft" data-close>Close</button></div>`};
+/* date picker sheet */
+S.vcal=(k)=>{const a=st.calm?new Date(st.calm):new Date(vAnchor().getFullYear(),vAnchor().getMonth(),1);const y=a.getFullYear(),m=a.getMonth();const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const prevOk=new Date(y,m,0)>=DSTART,nextOk=!futureD(new Date(y,m+1,1));const sel=vAnchor();
+ return `<h3>Pick a date</h3><div class="sd">${D.vitals[k].name} for ${pat().name}</div>
+ <div class="vcal-head"><button class="pbar-a" ${prevOk?`data-calm="-1" data-p="${k}"`:'disabled'} aria-label="Previous month">${I('cl','sm')}</button><b>${['January','February','March','April','May','June','July','August','September','October','November','December'][m]} ${y+1}</b><button class="pbar-a" ${nextOk?`data-calm="1" data-p="${k}"`:'disabled'} aria-label="Next month">${I('cr','sm')}</button></div>
+ <div class="vcal">${['M','T','W','T','F','S','S'].map(x=>`<span class="vcal-w">${x}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(days)].map((_,i)=>{const d=new Date(y,m,i+1),off=futureD(d)||d<DSTART;return `<button class="vcal-d${sameD(d,sel)?' on':''}${sameD(d,PT)?' today':''}" ${off?'disabled':`data-vpick="${y}-${m}-${i+1}"`} aria-label="${WD[d.getDay()]} ${i+1} ${MON[m]}${off?', no data':''}">${i+1}</button>`}).join('')}</div>
+ <div class="pad" style="display:grid;gap:10px;margin-top:6px"><button class="btn soft" data-vpick="${PT.getFullYear()}-${PT.getMonth()}-${PT.getDate()}">Go to today</button></div>`};
 S.calibrate=()=>`<h3>Calibrate</h3><div class="sd"><b>${pat().name}'s ${pat().band||'band'}.</b> Enter a reference reading for each vital and save it. Every save is stored with a timestamp and used to calibrate device values on the app.</div>
  ${[['Heart Rate','bpm','Last: 74 · 2 Dec, 9:10 am'],['Blood Pressure','mmHg','Last: 126/80 · 2 Dec, 9:12 am'],['Body Temperature','°F','No reading yet'],['SpO₂','%','Last: 96 · 1 Dec, 8:40 pm']].map(([n,u,l])=>`<div class="field"><label>${n} · Unit: ${u}</label><input class="inp" placeholder="${l}"></div>`).join('')}
  <div class="pad"><button class="btn brand" data-close data-toast="Calibration saved">Save</button></div>`;
@@ -2562,7 +2687,11 @@ document.getElementById('phone').addEventListener('click',e=>{
   D.patients.splice(+i,1);D.pi=Math.min(D.pi>+i?D.pi-1:D.pi===+i?0:D.pi,Math.max(0,D.patients.length-1));
   closeSheet();st.cgSel=null;st.cgMode=null;st.cgq='';stack=[{v:'home'}];tab='home';render(true);toast(`${p.name} handed over to ${c.name}`);return}
  if(d.cgrm){const [i,id]=d.cgrm.split(':');const p=D.patients[+i];p.cgs=cgList(p).filter(x=>x.id!==id);closeSheet();render();toast(cgOf(id).name+' removed');return}
- if(d.sday){st.sday=+d.sday;st.chip.dur=0;render(true);return}
+ if(d.vshift){const ck=xfCurrentVital()==='ssc'?'durN':'dur';const r=(xfCurrentVital()==='ssc'?1:0)+(st.chip[ck]??0);const a=vAnchor(),dir=+d.vshift;if(!canShift(r,a,dir))return;let n=shiftAnchor(r,a,dir);if(futureD(n))n=new Date(PT);st.vdate=n.getTime();render();return}
+ if(d.calm){const base=st.calm?new Date(st.calm):new Date(vAnchor().getFullYear(),vAnchor().getMonth(),1);st.calm=new Date(base.getFullYear(),base.getMonth()+(+d.calm),1).getTime();openSheet('vcal',d.p);return}
+ if(d.vpick){const [y,m,dd]=d.vpick.split('-').map(Number);st.vdate=new Date(y,m,dd).getTime();st.calm=null;if(xfCurrentVital()==='ssc'){st.chip.durN=0}else st.chip.dur=0;closeSheet();render();return}
+ if(d.vsync){const btn=el;btn.classList.add('spin');toast('Syncing with '+(pat().band||'band')+'…');setTimeout(()=>{const v=D.vitals[d.vsync];if(v&&!v.nights)v.ago='Just now';if(v&&v.st==='Stale'){v.st='Normal'}render();toast('Updated just now')},1300);return}
+ if(d.sday){st.vdate=new Date(2025,11,+d.sday).getTime();st.chip.dur=0;render(true);return}
  if(d.dreqsubmit){const [pi,did]=d.dreqsubmit.split(':');const p=D.patients[+pi],doc=D.doctors.find(x=>x.id===did);
   if(!st.dreason){document.getElementById('drerr').textContent='Choose a reason';return}
   if(p.docReq){toast('A request is already pending');closeSheet();return}
