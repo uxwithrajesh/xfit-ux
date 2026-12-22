@@ -1731,6 +1731,19 @@ textarea.inp{height:100px}
 .phone .view .card,.phone .view .list,.phone .sheet .card,.phone .sheet .list{border-color:#E3E9E5!important}
 .phone .view .icon-btn,.phone .sheet .icon-btn,.phone .sub-hdr .icon-btn{border-color:#E3E9E5!important}
 .phone .cg-mode:not(.on),.phone .pcard:not(.on){border-color:#D5DED9!important}
+
+/* V9.21 form standard */
+.field label .opt{font-weight:400;color:#66726C}
+.fphoto{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 16px}
+.fphoto .link{justify-content:center}
+.fphoto .xf-profile-avatar{display:grid;place-items:center;border-radius:50%;background:var(--surface-sunken);color:var(--leaf-cyan-deep);font-weight:700;font-size:26px;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--leaf-cyan-deep)}
+.inp.fdate{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.inp.fdate.ph{color:#66726C}
+.inp.fdate .i{color:#66726C;flex:none}
+/* icon tiles: one shape (leaf). Circles are only for people (avatars). */
+.bub,.plan-ic,.cg-mi,.pdoc-ic,.bat-ic,.dose-ic,.exc-ic{border-radius:14px 4px!important}
+.bub[style*="64px"]{border-radius:22px 6px!important}
+.field .row>.grow{flex:1;min-width:0}
 /* easy to render: retire decorative loops that never carried meaning */
 .phone::before,.phone::after,.xf-motion--detail::before,.xf-net-drift,.xf-net-pulse{animation:none!important}
 .card::before,.list::before,.tile::before,.cp::before,.hcard::before,.pchip::before,.ds::before,.msg.them::before{animation:none!important}
@@ -1819,7 +1832,7 @@ const D={
   {id:'d1',name:'Dr. Meera Iyer',spec:'Geriatrics',exp:'18 yrs',langs:'Telugu, English',slot:'Today · 4:00 PM',mode:'Video & home visit',leaf:'cyan'},
   {id:'d2',name:'Dr. Arjun Varma',spec:'Cardiology',exp:'14 yrs',langs:'Telugu, Hindi, English',slot:'Today · 6:30 PM',mode:'Clinic & video',leaf:'red'},
   {id:'d3',name:'Dr. S. Reddy',spec:'Neurology',exp:'21 yrs',langs:'Telugu, English',slot:'Tomorrow · 11:00 AM',mode:'Clinic',leaf:'violet'},
-  {id:'d4',name:'Dr. Priya Nair',spec:'General Physician',exp:'9 yrs',langs:'Malayalam, English, Hindi',slot:'Wed · 10:00 AM',mode:'Video & home visit',leaf:'green'},
+  {id:'d4',name:'Dr. Priya Nair',spec:'General physician',exp:'9 yrs',langs:'Malayalam, English, Hindi',slot:'Wed · 10:00 AM',mode:'Video & home visit',leaf:'green'},
   {id:'d5',name:'Dr. Farah Khan',spec:'Physiotherapy',exp:'11 yrs',langs:'Urdu, Hindi, English',slot:'Today · 5:00 PM',mode:'Home visit',leaf:'amber'}],
  activity:{
   'XF-10482':[['Added medication','Amlodipine 5 mg · Today 9:12 AM','pill','#A5590C'],['Booked service','Video consultation · Yesterday','steth','#207785'],['Synced band','H9 Ultra · Yesterday 8:40 PM','watch','#207785'],['Authorised doctor','Dr. Meera Iyer · 02 Dec 2026','shield','#4B7827']],
@@ -1862,7 +1875,7 @@ const D={
       stats:[['Min','12'],['Avg','31'],['Max','68']],su:'of 100',range:'0–39 relaxed · 40–59 normal · 60+ high',
       extra:[['Calm time','78% of the day'],['High stress','22 min · around 5 PM']],excursions:[['17:05','High stress for 22 min (68)','warn']],
       series:[18,15,14,13,12,16,24,30,28,26,31,34,29,27,33,41,68,52,38,30,27,24,20,18]},
-  ssc:{name:'Sleep score',short:'SSC',icon:'star',c:'var(--leaf-violet)',g:'g-slp',val:'64',unit:'/ 100',st:'Fair',ago:'Last night',desc:'Sleep quality from duration and restlessness',
+  ssc:{name:'Sleep Score',short:'SSC',icon:'star',c:'var(--leaf-violet)',g:'g-slp',val:'64',unit:'/ 100',st:'Fair',ago:'Last night',desc:'Sleep quality from duration and restlessness',
       stats:[['Min','48'],['Avg','66'],['Max','81']],su:'of 100',range:'80+ good · 60–79 fair · below 60 low',
       extra:[['Duration','6h 42m · 7–8 h recommended'],['Restless periods','4 · longest 18 min at 3 AM']],excursions:[],
       nights:[[ 'Thu',71],['Fri',81],['Sat',48],['Sun',69],['Mon',77],['Tue',52],['Wed',64]],series:[71,81,48,69,77,52,64]},
@@ -1913,9 +1926,9 @@ function xfVitalNav(k){return `<div class="xf-vital-nav" aria-label="Browse vita
 function xfGoVital(k){if(!xfVitalOrder.includes(k)||!xfCurrentVital()||xfCurrentVital()===k)return;stack[stack.length-1]=k==='slp'?{v:'sleep'}:k==='fall'?{v:'fall'}:{v:'tracker',p:k};render(true);}
 function xfStepVital(dir){const k=xfCurrentVital();if(k)xfGoVital(xfVitalOrder[xfVitalOrder.indexOf(k)+dir]);}
 
-function go(v,p){if(['tracker','sleep','fall'].includes(v)&&!(stack.at(-1)&&['tracker','sleep','fall'].includes(stack.at(-1).v))){st.vdate=null;st.calm=null}stack.push({v,p});render(true)}
-function back(){if(stack.length>1){stack.pop();render(true)}}
-function setTab(t){tab=t;stack=[{v:t}];render(true)}
+function go(v,p){formDirty=false;if(['addPatient','editProfile'].includes(v))FS={};if(['tracker','sleep','fall'].includes(v)&&!(stack.at(-1)&&['tracker','sleep','fall'].includes(stack.at(-1).v))){st.vdate=null;st.calm=null}stack.push({v,p});render(true)}
+function back(){formDirty=false;if(stack.length>1){stack.pop();render(true)}}
+function setTab(t){formDirty=false;tab=t;stack=[{v:t}];render(true)}
 function render(reset){
  const cur=stack[stack.length-1];
  const fn=(!D.patients.length&&!['profile','addPatient','patients','editProfile','chatrooms','chat','workshops','news','article','healthcare'].includes(cur.v))?V.noPatients:(V[cur.v]||V.home);
@@ -1954,6 +1967,7 @@ function renderTabs(){
   const step=now=>{const p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3);set(from+(to-from)*e);if(p<1)xnRaf=requestAnimationFrame(step)};set(from);xnRaf=requestAnimationFrame(step)}
  xnPrev=to;
 }
+document.addEventListener('input',e=>{if(e.target.closest&&e.target.closest('#view')&&FORMV.includes((stack.at(-1)||{}).v))formDirty=true});
 addEventListener('resize',()=>{xnPrev=null;renderTabs()});
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),1800)}
 function openSheet(k,p){const s=document.getElementById('sheet');s.className='sheet'+(k==='band'?' band-sheet':'');s.innerHTML='<div class="grab"></div>'+S[k](p);s.classList.add('on');document.getElementById('scrim').classList.add('on')}
@@ -2162,7 +2176,7 @@ V.home=()=>{const p=pat();const v=D.vitals;return `
  </div>
  </section>
  <div class="card xf-today xf-today-carousel">
-  <div class="row between"><span class="today-label">Health snapshot<small class="xf-snap-sub">Today · from H9 Ultra</small></span><button class="link xf-today-details" data-go="allVitals">All vitals ${I('cr','xs')}</button></div>
+  <div class="row between"><span class="today-label">Health Snapshot<small class="xf-snap-sub">Today · from H9 Ultra</small></span><button class="link xf-today-details" data-go="allVitals">All vitals ${I('cr','xs')}</button></div>
   <div class="xf-today-track" aria-label="Today's health metrics" tabindex="0">${XF_TODAY_ORDER.map(k=>xfTodaySlide(k)).join('')}${xfTodaySlide('stp',true)}</div>
   <div class="xf-today-thumbs" role="group" aria-label="Choose health metric">${XF_TODAY_ORDER.map((k,i)=>xfTodayThumb(k,i)).join('')}</div></div>
  ${p.gender==='Female'?`<button class="card explore-cycle" style="width:calc(100% - 32px);text-align:left" data-go="cycle"><div class="row"><div class="explore-glyph">${xfExploreIcon('cycle')}</div><div style="flex:1"><div class="fw6">Cycle</div><div class="t-xs muted">Set up cycle tracking</div></div>${I('cr','sm')}</div></button>`:''}
@@ -2264,10 +2278,10 @@ V.carepath=()=>`
 V.vitalsTab=()=>{setTimeout(()=>go('allVitals'));return ''};
 
 V.cpDetail=(t)=>{let d=CP[t]||{};let h=subHdr(t)+pctx(t==='Cognitive Assessment'?'Assessments for':'Showing for');if(t==='Cognitive Assessment'&&pat().id!=='XF-10482')d={};
- if(d.groups)h+=d.groups.map(([g,rows])=>`<div class="sec-title"><h3 style="font-size:15px">${g}</h3></div><div class="card" style="padding:4px 16px">${rows.map(([a,b])=>`<div class="kv"><span>${a}</span>${tagFor(b)}</div>`).join('')}</div>`).join('');
+ if(d.groups)h+=d.groups.map(([g,rows])=>`<div class="sec-title"><h3>${g}</h3></div><div class="card" style="padding:4px 16px">${rows.map(([a,b])=>`<div class="kv"><span>${a}</span>${tagFor(b)}</div>`).join('')}</div>`).join('');
  if(d.kv)h+=`<div class="card" style="padding:4px 16px">${d.kv.map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`;
  if(d.list)h+=`<div class="list">${d.list.map(([a,b])=>`<div class="li"><div class="grow"><div class="lt">${a}</div><div class="ls">${b}</div></div></div>`).join('')}</div>`;
- if(d.docs)h+=`<div class="sec-title"><h3 style="font-size:15px">Documents</h3></div><div class="list">${d.docs.map(([a,b])=>li('file','#207785',a,b,'data-toast="Opening document"')).join('')}</div>`;
+ if(d.docs)h+=`<div class="sec-title"><h3>Documents</h3></div><div class="list">${d.docs.map(([a,b])=>li('file','#207785',a,b,'data-toast="Opening document"')).join('')}</div>`;
  if(t==='Cognitive Assessment')h+=`<div class="pad"><button class="btn brand" data-go="assessment">${I('plus','sm')} Start an assessment</button></div>`;
  if(!d.groups&&!d.kv&&!d.list&&!d.docs)h+=`<div class="empty">No ${t.toLowerCase()} recorded.</div>`;
  return h+'<div style="height:16px"></div>'};
@@ -2277,7 +2291,7 @@ V.assessment=()=>subHdr('Cognitive Assessment')+pctx('Assessing')+`
   <div class="fw6 t-md" style="margin-top:16px">What is the year, season, date, day and month?</div><div class="t-sm muted" style="margin-top:4px">Score 1 point for each correct answer.</div></div>
  <div class="list">${[0,1,2,3,4,5].map(n=>`<button class="li" data-toast="Score ${n} selected"><div class="grow lt">Score ${n}</div><span style="width:20px;height:20px;border-radius:50%;border:2px solid #8a9690"></span></button>`).join('')}</div>
  <div class="field"><label>Notes</label><textarea class="inp" placeholder="Type your response…"></textarea></div>
- <div class="pad row" style="gap:10px"><button class="btn ghost" data-toast="Draft assessment saved.">Save Draft</button><button class="btn brand" data-toast="Your assessment has been saved.">Next</button></div><div style="height:16px"></div>`;
+ <div class="pad row" style="gap:10px"><button class="btn ghost" data-toast="Draft assessment saved.">Save draft</button><button class="btn brand" data-toast="Your assessment has been saved.">Next</button></div><div style="height:16px"></div>`;
 
 /* ===== Planner engine: per-patient plan, per-day log, statuses ===== */
 const PNOW=17*60, PTODAY=2; /* prototype clock: Wed 10 Dec 2026, 5:00 PM */
@@ -2363,14 +2377,14 @@ V.planner=()=>{const s=st.seg.plan??0,kind=s?'act':'med',day=st.pday??PTODAY;con
  <div class="pad note" style="margin:-4px 0 10px">${day>PTODAY?'Future items can be marked on the day. Tap to edit the schedule.':day<PTODAY?'Tap an item to record what happened that day.':'Tap an item to mark it '+W+' or not.'}</div>`
  :`<div class="card plan-empty"><div class="fw6">Nothing scheduled ${day===PTODAY?'today':'for '+dayLbl(day)}</div><div class="t-xs muted" style="margin-top:2px">${items.length?`${s?'Activities':'Medication'} for ${pat().name.split(' ')[0]} don’t fall on this day${paused?' or are paused':''}.`:`No ${s?'activities':'medication'} added for ${pat().name.split(' ')[0]} yet.`}</div></div>`}
  <button class="li plan-manage" data-go="planManage" data-p="${kind}"><div class="bub sq plan-ic" style="background:var(--surface-sunken);color:var(--ink)">${I('list','sm')}</div><div class="grow"><div class="lt">Manage ${s?'activities':'medication'}</div><div class="ls">${items.length} added${paused?` · ${paused} paused`:''} · edit, pause or delete</div></div><span class="chev">${I('cr','sm')}</span></button>
- <div class="pad"><button class="btn dark" data-go="planForm" data-p="${kind}">${I('plus','sm')} ${s?'Add Activity':'Add Medication'}</button></div>`};
+ <div class="pad"><button class="btn dark" data-go="planForm" data-p="${kind}">${I('plus','sm')} ${s?'Add activity':'Add medication'}</button></div>`};
 
 /* Manage list */
 V.planManage=(kind)=>{const items=plItems().filter(x=>x.kind===kind),a=kind==='act';const today=pdate(PTODAY);
- return subHdr('Manage '+(a?'activities':'medication'),`<button class="icon-btn" data-go="planForm" data-p="${kind}" aria-label="Add">${I('plus','sm')}</button>`)+pctx('Plan for')+
+ return subHdr('Manage '+(a?'Activities':'Medication'),`<button class="icon-btn" data-go="planForm" data-p="${kind}" aria-label="Add">${I('plus','sm')}</button>`)+pctx('Plan for')+
  (items.length?`<div class="list">${items.map(it=>{const ended=it.end&&it.end<today;const lf=plLeaf(it);return `<div class="li plan-mrow${it.paused||ended?' off':''}"><button class="plan-mmain" data-go="planForm" data-p="${kind}:${it.id}" aria-label="Edit ${it.name}"><div class="bub sq plan-ic" style="background:var(--leaf-${lf}-soft);color:var(--leaf-${lf}-deep)">${I(plIcon(it),'sm')}</div><div class="grow"><div class="lt">${it.name}${it.band&&it.goal?` <span class="pst pst-snz" style="padding:2px 7px">${I('watch','xs')} Band</span>`:''}</div><div class="ls">${it.times.join(', ')} · ${sched(it)}</div><div class="ls">${ended?'Course ended '+it.end.slice(8)+' Dec':it.paused?'Paused · reminders off':it.end?'Until '+it.end.slice(8)+' Dec':'Ongoing'}</div></div></button>${ended?'':`<button class="plsw ${it.paused?'':'on'}" data-plpause="${it.id}" role="switch" aria-checked="${!it.paused}" aria-label="${it.paused?'Resume':'Pause'} ${it.name}"><i></i></button>`}</div>`}).join('')}</div><div class="pad note">Pausing stops reminders and hides it from the day list. History is kept.</div>`
  :`<div class="empty">${I(a?'steps':'pill')}<div style="margin-top:8px">No ${a?'activities':'medication'} for ${pat().name} yet</div></div>`)+
- `<div class="pad"><button class="btn dark" data-go="planForm" data-p="${kind}">${I('plus','sm')} ${a?'Add Activity':'Add Medication'}</button></div>`};
+ `<div class="pad"><button class="btn dark" data-go="planForm" data-p="${kind}">${I('plus','sm')} ${a?'Add activity':'Add medication'}</button></div>`};
 
 /* Create / edit form */
 let FD=null;
@@ -2391,18 +2405,18 @@ V.planForm=(arg)=>{if(!FD||FD.key!==arg)fdInit(arg);const a=FD.kind==='act',f=FD
  const walk=a&&f.type==='Walking';
  return `<div class="sub-hdr"><button class="icon-btn" data-plback aria-label="Back">${I('cl')}</button><h2>${f.edit?'Edit':'Add'} ${a?'Activity':'Medication'}</h2><div></div></div>`+(f.edit?`<div class="pad t-sm muted" style="margin:-4px 0 10px">For ${p.name}</div>`:pctx('Adding for'))+`
  ${a?`<div class="field"><label>Activity type</label><div class="chips" style="padding:0;flex-wrap:wrap;gap:6px">${ACT_TYPES.map(x=>`<button class="chip ${f.type===x?'on':''}" onclick="fdType('${x}')">${x}</button>`).join('')}</div></div>`:''}
- <div class="field"><label for="fn">${a?'Name shown in the planner':'Medicine name'}</label><input id="fn" class="inp${f.err.name?' bad':''}" maxlength="40" placeholder="${a?'eg: Evening walk':'eg: Amlodipine 5 mg'}" value="${(f.name||'').replace(/"/g,'&quot;')}" oninput="fdSet('name',this.value)">${ferr('name')}</div>
+ <div class="field"><label for="fn">${a?'Name in the planner':'Medicine name'}</label><input id="fn" class="inp${f.err.name?' bad':''}" maxlength="40" placeholder="${a?'e.g. Evening walk':'e.g. Amlodipine 5 mg'}" value="${(f.name||'').replace(/"/g,'&quot;')}" oninput="fdSet('name',this.value)">${ferr('name')}</div>
  ${a?`<div class="field"><label for="fm">Duration (minutes)</label><div class="stepper"><button onclick="fdSet('mins',Math.max(5,(+FD.mins||0)-5),1)" aria-label="Less">−</button><input id="fm" class="inp${f.err.mins?' bad':''}" inputmode="numeric" value="${f.mins}" oninput="fdSet('mins',this.value.replace(/\\D/g,''))"><button onclick="fdSet('mins',Math.min(240,(+FD.mins||0)+5),1)" aria-label="More">+</button></div>${ferr('mins')}</div>
-  ${walk?`<div class="field walk-box"><label for="fg">Step goal <span class="muted" style="font-weight:400">(optional)</span></label><input id="fg" class="inp${f.err.goal?' bad':''}" inputmode="numeric" placeholder="eg: 2000" value="${f.goal||''}" oninput="fdSet('goal',+this.value.replace(/\\D/g,'')||0)">${ferr('goal')}
+  ${walk?`<div class="field walk-box"><label for="fg">Step goal <span class="opt">(optional)</span></label><input id="fg" class="inp${f.err.goal?' bad':''}" inputmode="numeric" placeholder="e.g. 2000" value="${f.goal||''}" oninput="fdSet('goal',+this.value.replace(/\\D/g,'')||0)">${ferr('goal')}
    <div class="walk-band${p.band?'':' off'}"><span class="bub sq plan-ic" style="background:var(--leaf-cyan-soft);color:var(--leaf-cyan-deep)">${I('watch','sm')}</span><div class="grow"><div class="fw6 t-sm">Track with ${p.band||'band'}</div><div class="t-xs muted">${p.band?'Counts steps during the walk and marks it done when the goal is reached.':'No band linked for '+p.name.split(' ')[0]+'. The walk is marked by hand.'}</div></div>${p.band?`<button class="plsw ${f.band?'on':''}" role="switch" aria-checked="${!!f.band}" aria-label="Track with band" onclick="fdSet('band',!FD.band,1)"><i></i></button>`:''}</div></div>`:''}`
- :`<div class="field"><label>How many</label><div class="row" style="gap:10px;align-items:flex-start"><div class="stepper sm"><button onclick="fdSet('qty',Math.max(1,(+FD.qty||1)-1),1)" aria-label="Less">−</button><input class="inp" inputmode="numeric" value="${f.qty}" aria-label="Quantity" oninput="fdSet('qty',this.value.replace(/\\D/g,''))"><button onclick="fdSet('qty',Math.min(10,(+FD.qty||0)+1),1)" aria-label="More">+</button></div></div><div class="chips" style="padding:8px 0 0;flex-wrap:wrap;gap:6px">${MED_UNITS.map(x=>`<button class="chip ${f.unit===x?'on':''}" onclick="fdSet('unit','${x}',1)">${x}</button>`).join('')}</div>${ferr('qty')}</div>`}
+ :`<div class="field"><label>Dose</label><div class="row" style="gap:10px;align-items:flex-start"><div class="stepper sm"><button onclick="fdSet('qty',Math.max(1,(+FD.qty||1)-1),1)" aria-label="Less">−</button><input class="inp" inputmode="numeric" value="${f.qty}" aria-label="Quantity" oninput="fdSet('qty',this.value.replace(/\\D/g,''))"><button onclick="fdSet('qty',Math.min(10,(+FD.qty||0)+1),1)" aria-label="More">+</button></div></div><div class="chips" style="padding:8px 0 0;flex-wrap:wrap;gap:6px">${MED_UNITS.map(x=>`<button class="chip ${f.unit===x?'on':''}" onclick="fdSet('unit','${x}',1)">${x}</button>`).join('')}</div>${ferr('qty')}</div>`}
  <div class="field"><label>Frequency</label><div class="seg" style="margin:0">${['Every day','Selected days','Every X days'].map(x=>`<button class="${f.freq===x?'on':''}" onclick="fdSet('freq','${x}',1)">${x}</button>`).join('')}</div>
   ${f.freq==='Selected days'?`<div class="daypick">${PDAYS.map((d,i)=>`<button class="${f.days.includes(i)?'on':''}" onclick="fdDay(${i})" aria-pressed="${f.days.includes(i)}">${d[0]}<small>${d}</small></button>`).join('')}</div>${ferr('days')}`:''}
   ${f.freq==='Every X days'?`<div class="row" style="gap:10px;margin-top:10px"><span class="t-sm">Every</span><div class="stepper sm"><button onclick="fdSet('every',Math.max(2,(+FD.every||2)-1),1)" aria-label="Less">−</button><input class="inp" value="${f.every}" aria-label="Days" oninput="fdSet('every',this.value.replace(/\\D/g,''))"><button onclick="fdSet('every',Math.min(30,(+FD.every||2)+1),1)" aria-label="More">+</button></div><span class="t-sm">days</span></div>${ferr('every')}`:''}</div>
- <div class="field"><label>${a?'How many times a day':'How many times a day'}</label><div class="seg" style="margin:0">${[1,2,3,4].map(n=>`<button class="${f.times.length===n?'on':''}" onclick="fdTimes(${n})">${n===1?'Once':n===2?'Twice':n+' times'}</button>`).join('')}</div></div>
+ <div class="field"><label>Times a day</label><div class="seg" style="margin:0">${[1,2,3,4].map(n=>`<button class="${f.times.length===n?'on':''}" onclick="fdTimes(${n})">${n===1?'Once':n===2?'Twice':n+' times'}</button>`).join('')}</div></div>
  <div class="field"><label>Time${f.times.length>1?'s':''}</label><div class="timegrid">${f.times.map((t,i)=>`<input type="time" class="inp${f.err.times?' bad':''}" value="${to24(t)}" aria-label="Time ${i+1}" onchange="fdTime(${i},this.value)">`).join('')}</div>${ferr('times')}</div>
- <div class="field"><label>Duration</label><div class="row" style="gap:10px"><div class="grow"><div class="t-xs muted" style="margin:0 0 4px 4px">Start</div><input type="date" class="inp" value="${f.start}" onchange="fdSet('start',this.value,1)"></div><div class="grow"><div class="t-xs muted" style="margin:0 0 4px 4px">End (optional)</div><input type="date" class="inp${f.err.end?' bad':''}" value="${f.end}" min="${f.start}" onchange="fdSet('end',this.value,1)"></div></div>${ferr('end')}${f.end?`<button class="link" style="margin:6px 4px 0" onclick="fdSet('end','',1)">Clear end date</button>`:''}</div>
- <div class="pad" style="margin-top:6px;display:grid;gap:10px"><button class="btn brand" data-plsave>${f.edit?'Save changes':'Save'}</button>${f.edit?`<button class="btn ghost danger-t" data-sheet="plDel" data-p="${f.id}">${I('trash','sm')} Delete ${a?'activity':'medication'}</button>`:''}</div><div style="height:16px"></div>`};
+ <div class="field"><label>Start and end dates</label><div class="row" style="gap:10px;align-items:flex-start"><div class="grow"><div class="t-xs muted" style="margin:0 0 4px 4px">Starts</div><button type="button" class="inp fdate" data-sheet="fcal" data-p="fd.start|2026-01-01|2027-12-31">${fmtISO(f.start)}${I('cal','sm')}</button></div><div class="grow"><div class="t-xs muted" style="margin:0 0 4px 4px">Ends <span class="opt">(optional)</span></div><button type="button" class="inp fdate${f.end?'':' ph'}${f.err.end?' bad':''}" data-sheet="fcal" data-p="fd.end|${f.start}|2027-12-31">${f.end?fmtISO(f.end):'No end date'}${I('cal','sm')}</button></div></div>${ferr('end')}${f.end?`<button class="link" style="margin:6px 4px 0" onclick="fdSet('end','',1)">Remove end date</button>`:''}</div>
+ <div class="pad" style="margin-top:6px;display:grid;gap:10px"><button class="btn brand" data-plsave>${f.edit?'Save changes':(a?'Add activity':'Add medication')}</button>${f.edit?`<button class="btn ghost danger-t" data-sheet="plDel" data-p="${f.id}">${I('trash','sm')} Delete ${a?'activity':'medication'}</button>`:''}</div><div style="height:16px"></div>`};
 const fdValidate=()=>{const f=FD,e={},a=f.kind==='act';const nm=(f.name||'').trim();
  if(nm.length<2)e.name=a?'Give the activity a name':'Enter the medicine name';
  if(a){const m=+f.mins;if(!m||m<5||m>240)e.mins='Enter 5 to 240 minutes';if(f.type==='Walking'&&f.goal&&(f.goal<100||f.goal>20000))e.goal='Step goal should be 100 to 20,000';if(f.band&&f.type==='Walking'&&!f.goal)e.goal='Add a step goal so the band knows when the walk is done'}
@@ -2422,7 +2436,7 @@ V.profile=()=>`
   <div class="xf-profile-surface" aria-hidden="true"></div>
   <div class="xf-profile-avatar"><div class="avatar">AK</div></div>
   <div class="fw6 xf-profile-name">${D.caregiver.name}</div><div class="t-sm muted xf-profile-role">Caregiver · ${D.caregiver.phone}</div>
-  <button class="btn soft sm xf-profile-edit" data-go="editProfile">${I('edit','xs')} Edit Profile</button>
+  <button class="btn soft sm xf-profile-edit" data-go="editProfile">${I('edit','xs')} Edit profile</button>
  </section>
  <button class="card" style="width:calc(100% - 32px);text-align:left" data-go="patients"><div class="row"><div style="flex:1"><div class="fw6 t-md">My Patients</div><div class="t-sm muted">${D.patients.length} patients under your care</div></div><div class="row" style="gap:0">${D.patients.map((p,i)=>`<div style="margin-left:${i?-10:0}px;border:2px solid #fff;border-radius:50%">${avatar(p,36)}</div>`).join('')}</div></div></button>
  <button class="card" style="width:calc(100% - 32px);text-align:left" data-go="appointments"><div style="color:var(--brand)">${I('cal')}</div><div class="fw6" style="margin-top:8px">Appointments</div><div class="t-xs muted">1 upcoming</div></button>
@@ -2430,39 +2444,25 @@ V.profile=()=>`
  <div class="list">${li('users','#8D6B03','State Chat','Caregiver community rooms','data-go="chatrooms"')}${li('msg','#4B7827','WhatsApp Support','','data-toast="Opening WhatsApp"')}${li('logout','#D01416','Logout','','data-sheet="logout"')}</div>
  <div class="row" style="justify-content:center;gap:8px;padding:6px 0 12px"><img src="${IMG.logo}" style="width:22px;height:22px" alt=""><span class="t-xs muted">XFit · v1.0.2</span></div>`;
 
-V.editProfile=()=>subHdr('Edit Profile')+`
- ${[['First name*','Anil'],['Last Name','Kumar'],['Email',D.caregiver.email],['Mobile Number',D.caregiver.phone],['Alternate Number',D.caregiver.alt],['Address line 1','Narayanguda'],['City','Hyderabad'],['State','Telangana'],['Pincode','500029']].map(([l,v])=>`<div class="field"><label>${l}</label><input class="inp" value="${v}"></div>`).join('')}
- <div class="pad"><button class="btn brand" data-save="Profile saved">Save</button></div><div style="height:16px"></div>`;
 
 V.patients=()=>subHdr('My Patients',`<button class="icon-btn" data-go="addPatient">${I('plus','sm')}</button>`)+`
  <div class="field"><div class="inp ph" style="justify-content:flex-start;gap:10px">${I('search','sm')} Name, phone, or patient ID</div></div>
  ${D.patients.map((p,i)=>`<button class="card" style="width:calc(100% - 32px);text-align:left" data-go="patientDetail" data-p="${i}"><div class="row">${avatar(p,48)}<div style="flex:1"><div class="fw6 t-md">${p.name}</div><div class="t-xs muted">${p.age} years · ${p.gender} · ${p.rel}</div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap">${tagFor('Active')}${p.band?`<span class="tag info">${I('watch','xs')} ${p.band}</span>`:'<span class="tag gray">No band</span>'}${docOf(p)?`<span class="tag ok">${I('steth','xs')} ${docOf(p).name}</span>`:'<span class="tag gray">No doctor</span>'}</div></div>${I('cr','sm')}</div></button>`).join('')}
- <div class="pad"><button class="btn dark" data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
+ <div class="pad"><button class="btn dark" data-go="addPatient">${I('plus','sm')} Add patient</button></div>`;
 V.patientDetail=(i)=>{const p=D.patients[+i];return subHdr('Patient Info',`<button class="icon-btn" data-go="addPatient" data-p="edit">${I('edit','sm')}</button>`)+`
  <div style="text-align:center;margin-bottom:16px">${avatar(p,84).replace('class="avatar"','class="avatar" style="margin:0 auto"')}<div class="fw6" style="font-size:18px;margin-top:8px">${p.name}</div><div class="t-sm muted">${p.id}</div></div>
  ${seg('pd',['Details','Documents','Assets'])}
- ${(st.seg.pd??0)===0?`<div class="card" style="padding:4px 16px">${[['Gender',p.gender],['Date of Birth','14 Mar 1948'],['Relationship',p.rel],['Disease Type',p.disease],['Language',p.lang],['Mobile Number','+91 98989 89898'],['Location','Narayanguda, Hyderabad 500029']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`
- :(st.seg.pd===1)?`<div class="list">${[['Lab Report','Added on 28 Nov 2026'],['Prescription','Added on 02 Dec 2026'],['Diagnosis','Added on 02 Dec 2026']].map(([a,b])=>li('file','#207785',a,b)).join('')}</div><div class="pad"><button class="btn soft">${I('upload','sm')} Browse File</button></div>`
+ ${(st.seg.pd??0)===0?`<div class="card" style="padding:4px 16px">${[['Gender',p.gender],['Date of birth','14 Mar 1948'],['Relationship',p.rel],['Condition',p.disease],['Language',p.lang],['Mobile number','+91 98989 89898'],['Location','Narayanguda, Hyderabad 500029']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`
+ :(st.seg.pd===1)?`<div class="list">${[['Lab Report','Added on 28 Nov 2026'],['Prescription','Added on 02 Dec 2026'],['Diagnosis','Added on 02 Dec 2026']].map(([a,b])=>li('file','#207785',a,b)).join('')}</div><div class="pad"><button class="btn soft">${I('upload','sm')} Browse file</button></div>`
  :`<div class="card"><div class="row"><img class="watch-thumb watch-thumb--md" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">Assets Assigned</div></div></div></div>`}
  <div class="list">${docOf(p)?li('steth','#4B7827','Doctor & access',docOf(p).name+' · authorised to view & treat',`data-go="doctor" data-p="${i}:${p.doctor}"`):li('steth','#4B7827','Share with a doctor','No doctor yet · share access to view and treat',`data-go="doctors" data-p="${i}"`)}${li('users','#207785','Caregivers',cgList(p).length?`You + ${cgList(p).map(x=>cgOf(x.id).name.split(' ')[0]).join(', ')} · share or hand over`:'Only you · share care or hand over',`data-go="caregivers" data-p="${i}"`)}${li('pin','#207785','Patient Location','','data-go="location"')}</div>
  <div class="pad"><button class="btn danger" data-sheet="unlink" data-p="${i}">Unlink patient</button></div><div style="height:16px"></div>`};
-V.addPatient=(m)=>subHdr(m==='edit'?'Edit Patient':'Add Patient')+`
- <div style="text-align:center;margin:4px 0 16px"><div class="avatar" style="width:84px;height:84px;margin:0 auto">${I('user')}</div><div class="link" style="justify-content:center;margin-top:6px">Profile picture</div></div>
- ${[['First Name*','eg: Samantha'],['Last Name','eg: Miller'],['Relationship with patient','eg: Sibling'],['Email','eg: John@gmail.com'],['Phone number','eg: +91-7865342219'],['Alternative Phone number','']].map(([l,v])=>`<div class="field"><label>${l}</label><input class="inp" placeholder="${v}"></div>`).join('')}
- <div class="field"><label>Gender</label><div class="seg" style="margin:0">${['Male','Female','Other'].map((x,i)=>`<button class="${i===1?'on':''}">${x}</button>`).join('')}</div></div>
- <div class="field"><label>Date of birth</label><div class="inp ph">Select date ${I('cal','sm')}</div></div>
- <div class="field"><label>Language</label><div class="inp ph">Select Language ${I('cd','sm')}</div></div>
- <div class="field"><label>Disease Type</label><div class="inp ph">Select ${I('cd','sm')}</div></div>
- <div class="field"><label>Select location*</label><div class="inp ph">Use Current Location ${I('pin','sm')}</div></div>
- <div class="field"><label>Supported documents (if any)</label><div class="row" style="gap:8px">${['Lab Report','Prescription','Diagnosis'].map(x=>`<button class="btn ghost sm" style="flex:1">${I('upload','xs')} ${x}</button>`).join('')}</div></div>
- <div class="pad"><button class="btn brand" data-save="${m==='edit'?'Patient updated successfully':'Patient added'}">${m==='edit'?'Update & Proceed':'Save & Proceed'}</button></div><div style="height:16px"></div>`;
-
 D.appts={'XF-10482':[
- {id:'ap1',who:'Dr. Meera Iyer',what:'Geriatric consultation',type:'Video Consultation',date:'Fri, 12 Dec 2026',time:'10:30 – 11:00 AM',ic:'video',status:'Confirmed',by:'caregiver',created:'05-Dec-2026 04:12 PM'},
- {id:'ap2',who:'Ravi Teja, PT',what:'Physiotherapy',type:'Home Visit',date:'Mon, 15 Dec 2026',time:'11:00 – 11:30 AM',ic:'home',status:'Confirmed',by:'caregiver',created:'08-Dec-2026 10:05 AM'},
- {id:'ap3',who:'Dr. Meera Iyer',what:'Follow-up visit',type:'Clinic Visit',date:'Fri, 9 Jan 2027',time:'10:00 – 10:30 AM',ic:'steth',status:'Scheduled',by:'doctor',repeat:'Every 3 months',note:'Review evening confusion and sleep. Bring the medication list.',created:'02-Dec-2026 11:40 AM'},
- {id:'ap4',who:'Dr. Meera Iyer',what:'Follow-up visit',type:'Clinic Visit',date:'Fri, 10 Apr 2027',time:'10:00 – 10:30 AM',ic:'steth',status:'Scheduled',by:'doctor',repeat:'Every 3 months',created:'02-Dec-2026 11:40 AM'},
- {id:'ap0',who:'Dr. Meera Iyer',what:'First visit',type:'Clinic Visit',date:'Tue, 2 Dec 2026',time:'11:00 – 11:40 AM',ic:'steth',status:'Completed',by:'caregiver',past:true,created:'25-Nov-2026 06:20 PM'}],
+ {id:'ap1',who:'Dr. Meera Iyer',what:'Geriatric consultation',type:'Video consultation',date:'Fri, 12 Dec 2026',time:'10:30 – 11:00 AM',ic:'video',status:'Confirmed',by:'caregiver',created:'05-Dec-2026 04:12 PM'},
+ {id:'ap2',who:'Ravi Teja, PT',what:'Physiotherapy',type:'Home visit',date:'Mon, 15 Dec 2026',time:'11:00 – 11:30 AM',ic:'home',status:'Confirmed',by:'caregiver',created:'08-Dec-2026 10:05 AM'},
+ {id:'ap3',who:'Dr. Meera Iyer',what:'Follow-up visit',type:'Clinic visit',date:'Fri, 9 Jan 2027',time:'10:00 – 10:30 AM',ic:'steth',status:'Scheduled',by:'doctor',repeat:'Every 3 months',note:'Review evening confusion and sleep. Bring the medication list.',created:'02-Dec-2026 11:40 AM'},
+ {id:'ap4',who:'Dr. Meera Iyer',what:'Follow-up visit',type:'Clinic visit',date:'Fri, 10 Apr 2027',time:'10:00 – 10:30 AM',ic:'steth',status:'Scheduled',by:'doctor',repeat:'Every 3 months',created:'02-Dec-2026 11:40 AM'},
+ {id:'ap0',who:'Dr. Meera Iyer',what:'First visit',type:'Clinic visit',date:'Tue, 2 Dec 2026',time:'11:00 – 11:40 AM',ic:'steth',status:'Completed',by:'caregiver',past:true,created:'25-Nov-2026 06:20 PM'}],
  'XF-10483':[]};
 const apList=()=>D.appts[pat().id]||(D.appts[pat().id]=[]);
 const docReqOf=p=>p&&p.docReq?p.docReq:null;
@@ -2476,7 +2476,7 @@ V.appointments=()=>{const s=st.chip.ap??0,p=pat(),rq=docReqOf(p);
  ${list.length?list.map(a=>`
  <button class="card" style="width:calc(100% - 32px);text-align:left" data-go="apptDetail" data-p="${a.id}"><div class="row"><div class="bub soft sq">${I(a.ic)}</div><div style="flex:1"><div class="fw6">${a.who}</div><div class="t-xs muted">${a.what} · ${a.type}</div></div>${tagFor(a.status)}</div>
  ${a.by==='doctor'?`<div class="ap-by">${I('steth','xs')} Scheduled by ${a.who}${a.repeat?' · '+a.repeat:''}</div>`:''}
- <div class="row between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="t-sm ink2">${a.date.replace(' 2026','').replace(' 2027',' 2027')} · ${a.time}</span>${s?'':a.ic==='video'?'<span class="btn brand sm">Join now</span>':`<span class="btn ghost sm">${a.by==='doctor'?'Ask to reschedule':'Re-Schedule'}</span>`}</div></button>`).join('')
+ <div class="row between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="t-sm ink2">${a.date.replace(' 2026','').replace(' 2027',' 2027')} · ${a.time}</span>${s?'':a.ic==='video'?'<span class="btn brand sm">Join now</span>':`<span class="btn ghost sm">${a.by==='doctor'?'Ask to reschedule':'Reschedule'}</span>`}</div></button>`).join('')
  :reqCard?'':`<div class="empty">${I('cal')}<div style="margin-top:8px">No ${['upcoming','recent','cancelled'][s]} appointments for ${p.name}</div></div>`}`};
 V.apptDetail=(id)=>{const a=apList().find(x=>x.id===id)||apList()[0];if(!a)return subHdr('Appointment Details')+`<div class="empty">${I('cal')}<div style="margin-top:8px">This appointment is no longer available.</div></div>`;
  return subHdr('Appointment Details')+pctx('Appointment for')+`
@@ -2484,31 +2484,31 @@ V.apptDetail=(id)=>{const a=apList().find(x=>x.id===id)||apList()[0];if(!a)retur
   ${a.by==='doctor'?`<div class="ap-by" style="margin-top:10px">${I('steth','xs')} Scheduled by ${a.who} after the first visit</div>`:''}
   <div style="margin-top:8px">${[['Date',a.date],['Time',a.time],['Type',a.type],...(a.repeat?[['Repeats',a.repeat]]:[]),['Status',a.status],['Created on',a.created]].map(([x,y])=>`<div class="kv"><span>${x}</span><span>${y}</span></div>`).join('')}</div>
   ${a.note?`<div class="ap-note"><b>Doctor’s note</b>${a.note}</div>`:''}</div>
- <div class="sec-title"><h3 style="font-size:15px">Patient Info</h3></div><div class="card" style="padding:4px 16px">${[['Name',pat().name],['Gender',pat().gender],['Main concern','Increased confusion in the evenings'],['Symptoms','Wandering, poor sleep']].map(([x,y])=>`<div class="kv"><span>${x}</span><span>${y}</span></div>`).join('')}</div>
- <div class="list">${li('file','#207785','Supported Documents','Medication history.pdf')}${li('file','#207785','View diagnosis PDF','')}</div>
- ${a.past?'':`<div class="pad">${a.ic==='video'?`<button class="btn brand" data-toast="Connecting to your video call…">${I('video','sm')} Join now</button>`:''}<div class="row" style="gap:10px;margin-top:10px"><button class="btn ghost" data-go="reschedule">${a.by==='doctor'?'Ask to reschedule':'Re-Schedule'}</button><button class="btn danger" data-sheet="cancelAppt">Cancel</button></div>${a.by==='doctor'?`<div class="note" style="margin-top:8px">The doctor set this visit. Changes go to ${a.who} for approval.</div>`:''}</div>`}<div style="height:16px"></div>`};
+ <div class="sec-title"><h3>Patient Info</h3></div><div class="card" style="padding:4px 16px">${[['Name',pat().name],['Gender',pat().gender],['Main concern','Increased confusion in the evenings'],['Symptoms','Wandering, poor sleep']].map(([x,y])=>`<div class="kv"><span>${x}</span><span>${y}</span></div>`).join('')}</div>
+ <div class="list">${li('file','#207785','Documents','Medication history.pdf')}${li('file','#207785','View diagnosis PDF','')}</div>
+ ${a.past?'':`<div class="pad">${a.ic==='video'?`<button class="btn brand" data-toast="Connecting to your video call…">${I('video','sm')} Join now</button>`:''}<div class="row" style="gap:10px;margin-top:10px"><button class="btn ghost" data-go="reschedule">${a.by==='doctor'?'Ask to reschedule':'Reschedule'}</button><button class="btn danger" data-sheet="cancelAppt">Cancel appointment</button></div>${a.by==='doctor'?`<div class="note" style="margin-top:8px">The doctor set this visit. Changes go to ${a.who} for approval.</div>`:''}</div>`}<div style="height:16px"></div>`};
 V.reschedule=()=>subHdr('Reschedule')+pctx('Appointment for')+`
- <div class="card"><div class="fw6" style="margin-bottom:10px">December 2026</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center" class="t-sm">${['S','M','T','W','T','F','S'].map(d=>`<div class="muted t-xs">${d}</div>`).join('')}${Array.from({length:31},(_,i)=>`<div style="padding:8px 0;border-radius:10px;${i+1===16?'background:var(--navy);color:#fff;font-weight:600':i+1<10?'color:var(--ink-3)':''}">${i+1}</div>`).join('')}</div></div>
- <div class="sec-title"><h3 style="font-size:15px">Select a slot</h3></div>
- <div class="chips" style="flex-wrap:wrap">${['09:30 AM','10:30 AM','11:30 AM','02:00 PM','04:00 PM'].map((x,i)=>`<span class="chip ${i===1?'on':''}" style="margin-bottom:8px">${x}</span>`).join('')}</div>
- <div class="pad"><button class="btn brand" data-save="Appointment Rescheduled!">Send Re-schedule request</button></div>`;
+ <div class="card"><div class="fw6" style="margin-bottom:10px">December 2026</div><div class="vcal" style="padding:0">${['M','T','W','T','F','S','S'].map(x=>`<span class="vcal-w">${x}</span>`).join('')}${'<span></span>'.repeat((new Date(2025,11,1).getDay()+6)%7)}${Array.from({length:31},(_,i)=>{const d=i+1,off=d<=10;return `<button class="vcal-d${d===(st.rsDay||16)?' on':''}${d===10?' today':''}" ${off?'disabled':`data-rsday="${d}"`} aria-label="${d} December">${d}</button>`}).join('')}</div></div>
+ <div class="sec-title"><h3>Time slot</h3></div>
+ <div class="chips" style="flex-wrap:wrap">${['09:30 AM','10:30 AM','11:30 AM','02:00 PM','04:00 PM'].map((x,i)=>`<button class="chip ${i===(st.rsSlot??1)?'on':''}" style="margin-bottom:8px" data-rsslot="${i}">${x}</button>`).join('')}</div>
+ <div class="pad"><button class="btn brand" data-save="Reschedule request sent">Send reschedule request</button></div>`;
 
-V.healthcare=()=>{const s=st.seg.hc??0;return subHdr('Health Care Services')+pctx('Booking for')+seg('hc',['Book a Service','Requested'])+(s===0?`
- <div class="field"><label>Service Type</label><div class="seg" style="margin:0">${['Consultation','Choose Service'].map((x,i)=>`<button class="${i?'':'on'}">${x}</button>`).join('')}</div></div>
- <div class="field"><label>Service Category</label><div class="chips" style="padding:0">${['Home Visit','Clinic Visit','Video Consultation'].map((x,i)=>`<span class="chip ${i===2?'on':''}">${x}</span>`).join('')}</div></div>
+V.healthcare=()=>{const s=st.seg.hc??0;return subHdr('Health Care Services')+pctx('Booking for')+seg('hc',['Book a service','Requested'])+(s===0?`
+ <div class="field"><label>Service type</label><div class="seg" style="margin:0">${['Consultation','Choose service'].map((x,i)=>`<button class="${i?'':'on'}">${x}</button>`).join('')}</div></div>
+ <div class="field"><label>Service category</label><div class="chips" style="padding:0">${['Home visit','Clinic visit','Video consultation'].map((x,i)=>`<span class="chip ${i===2?'on':''}">${x}</span>`).join('')}</div></div>
  <div class="field"><label>Specialization</label><div class="inp">Geriatrics ${I('cd','sm')}</div></div>
- <div class="field"><label>Service Frequency</label><div class="inp">One Time ${I('cd','sm')}</div></div>
- <div class="field"><label>Select date</label><div class="inp">Fri, 12 Dec 2026 ${I('cal','sm')}</div></div>
- <div class="field"><label>Select a slot</label><div class="chips" style="padding:0">${['10:30 AM','11:30 AM','03:00 PM','05:00 PM'].map((x,i)=>`<span class="chip ${i?'':'on'}">${x}</span>`).join('')}</div></div>
- <div class="field"><label>Please brief about your illness and symptoms</label><textarea class="inp" placeholder="e.g. increased confusion in the evenings, wandering out last night"></textarea></div>
- <div class="field"><label>Supported documents (if any)</label><button class="btn ghost">${I('upload','sm')} Browse File</button></div>
- <div class="pad"><button class="btn brand" data-save="Service Booked Successfully!">Book service</button></div><div style="height:16px"></div>`:
- [['Home Care · Attendant','Daily · 01 Jan – 31 Jan 2027','Pending','₹ 18,000'],['Video Consultation · Geriatrics','One Time · 12 Dec 2026','Confirmed','₹ 1,200']].map(r=>`<button class="card" style="width:calc(100% - 32px);text-align:left" data-go="requestDetail"><div class="row between"><div><div class="fw6">${r[0]}</div><div class="t-xs muted">${r[1]}</div></div>${tagFor(r[2])}</div><div class="row between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="fw6">${r[3]}</span>${r[2]==='Pending'?'<span class="btn brand sm">Make Payment</span>':'<span class="link">Details</span>'}</div></button>`).join(''))};
+ <div class="field"><label>Service frequency</label><div class="inp">One time ${I('cd','sm')}</div></div>
+ <div class="field"><label>Date</label><div class="inp">Fri, 12 Dec 2026 ${I('cal','sm')}</div></div>
+ <div class="field"><label>Time slot</label><div class="chips" style="padding:0">${['10:30 AM','11:30 AM','03:00 PM','05:00 PM'].map((x,i)=>`<span class="chip ${i?'':'on'}">${x}</span>`).join('')}</div></div>
+ <div class="field"><label>Symptoms and concerns</label><textarea class="inp" placeholder="e.g. increased confusion in the evenings, wandering out last night"></textarea></div>
+ <div class="field"><label>Documents <span class="opt">(optional)</span></label><button class="btn ghost">${I('upload','sm')} Browse file</button></div>
+ <div class="pad"><button class="btn brand" data-save="Service booked">Book service</button></div><div style="height:16px"></div>`:
+ [['Home Care · Attendant','Daily · 01 Jan – 31 Jan 2027','Pending','₹ 18,000'],['Video consultation · Geriatrics','One time · 12 Dec 2026','Confirmed','₹ 1,200']].map(r=>`<button class="card" style="width:calc(100% - 32px);text-align:left" data-go="requestDetail"><div class="row between"><div><div class="fw6">${r[0]}</div><div class="t-xs muted">${r[1]}</div></div>${tagFor(r[2])}</div><div class="row between" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><span class="fw6">${r[3]}</span>${r[2]==='Pending'?'<span class="btn brand sm">Make payment</span>':'<span class="link">Details</span>'}</div></button>`).join(''))};
 V.requestDetail=()=>subHdr('Request Details')+pctx('Request for')+`
- <div class="card" style="padding:4px 16px">${[['Request ID','SR-20931'],['Category','Home Care'],['Specialization','Attendant'],['Status','Pending'],['Start Date','01 Jan 2027'],['End Date','31 Jan 2027'],['Slot','08:00 AM - 08:00 PM']].map(([a,b])=>`<div class="kv"><span>${a}</span>${a==='Status'?tagFor(b):`<span>${b}</span>`}</div>`).join('')}</div>
- <div class="sec-title"><h3 style="font-size:15px">Pricing</h3></div>
- <div class="card" style="padding:4px 16px">${[['Unit Price','₹ 600 / day'],['Tax','₹ 0.00'],['Discount','₹ 0.00']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}<div class="kv"><span class="fw6" style="color:var(--ink)">Total</span><span class="fw7" style="font-size:17px">₹ 18,000</span></div></div>
- <div class="pad"><button class="btn brand" data-save="Payment Successful">${I('card','sm')} Proceed to Payment</button></div>`;
+ <div class="card" style="padding:4px 16px">${[['Request ID','SR-20931'],['Category','Home Care'],['Specialization','Attendant'],['Status','Pending'],['Start date','01 Jan 2027'],['End date','31 Jan 2027'],['Slot','08:00 AM - 08:00 PM']].map(([a,b])=>`<div class="kv"><span>${a}</span>${a==='Status'?tagFor(b):`<span>${b}</span>`}</div>`).join('')}</div>
+ <div class="sec-title"><h3>Pricing</h3></div>
+ <div class="card" style="padding:4px 16px">${[['Unit price','₹ 600 / day'],['Tax','₹ 0.00'],['Discount','₹ 0.00']].map(([a,b])=>`<div class="kv"><span>${a}</span><span>${b}</span></div>`).join('')}<div class="kv"><span class="fw6" style="color:var(--ink)">Total</span><span class="fw7" style="font-size:17px">₹ 18,000</span></div></div>
+ <div class="pad"><button class="btn brand" data-save="Payment successful">${I('card','sm')} Proceed to payment</button></div>`;
 
 V.workshops=()=>{const s=st.seg.ws??0;return subHdr('Workshops')+seg('ws',['Upcoming','Completed'])+(s?`<div class="empty">No completed workshops to show.</div>`:[['Health consciousness workshop','Dr. Amol Palekar','Thu, 18 Dec · 04:00 PM','#624296'],['Managing sundowning at home','Dr. Meera Iyer','Sat, 27 Dec · 11:00 AM','#207785']].map(w=>`<button class="card" style="width:calc(100% - 32px);text-align:left;padding:0;overflow:hidden" data-go="workshopDetail"><div class="content-cover" style="height:90px;display:grid;place-items:center;background:color-mix(in srgb,${w[3]} 14%,#fff)!important;color:${w[3]}">${I('book')}</div><div style="padding:14px 16px"><div class="fw6">${w[0]}</div><div class="t-xs muted" style="margin-top:2px">Conducted by: ${w[1]}</div><div class="row between" style="margin-top:10px"><span class="t-sm ink2">${I('cal','xs')} ${w[2]}</span>${I('cr','sm')}</div></div></button>`).join(''))};
 V.workshopDetail=()=>subHdr('Workshop Details')+`<div class="card" style="padding:0;overflow:hidden"><div class="content-cover" style="height:150px;display:grid;place-items:center">${I('book')}</div><div style="padding:16px"><div class="fw6" style="font-size:18px">Health consciousness workshop</div><div class="t-sm muted" style="margin-top:4px">Conducted by: Dr. Amol Palekar</div><div class="kv" style="margin-top:8px"><span>Date</span><span>Thu, 18 Dec 2026</span></div><div class="kv"><span>Time</span><span>04:00 PM</span></div><p class="t-sm ink2" style="margin-top:10px;line-height:1.6">A practical session for families on daily routines, nutrition and early warning signs in older adults.</p></div></div>`;
@@ -2517,32 +2517,32 @@ V.article=()=>subHdr('Article')+`<div class="card"><div class="fw6" style="font-
 
 V.doctors=(pi)=>{pi=+(pi??D.pi);const p=D.patients[pi];const specs=['All',...new Set(D.doctors.map(d=>d.spec))];const f=st.chip.spec??0;
  const list=D.doctors.filter(d=>f===0||d.spec===specs[f]);
- return subHdr(p.doctor?'Change doctor':'Share with a doctor')+`<div class="pctx"><div class="pctx-b pctx-static">${avatar(p,34)}<span class="pctx-t"><small>Doctor for</small><b>${p.name}</b></span></div></div>
+ return subHdr(p.doctor?'Change Doctor':'Share with a Doctor')+`<div class="pctx"><div class="pctx-b pctx-static">${avatar(p,34)}<span class="pctx-t"><small>Doctor for</small><b>${p.name}</b></span></div></div>
  ${chips('spec',specs)}
  <div class="dlist">${list.map(d=>`<button class="dcard" data-go="doctor" data-p="${pi}:${d.id}">${docAv(d,48)}<span class="grow"><span class="dn">${d.name}</span><span class="dsp">${d.spec} · ${d.exp}</span><span class="dl">${I('msg','xs')} ${d.langs}</span><span class="dav-slot"><i></i>Available ${d.slot}</span></span>${p.doctor===d.id?'<span class="tag ok">Current</span>':docReqOf(p)&&docReqOf(p).to===d.id?'<span class="tag warn">Requested</span>':I('cr','sm')}</button>`).join('')}</div>
  <div class="note pad" style="padding-top:4px">Sample doctors for this prototype.</div><div style="height:16px"></div>`};
 V.doctor=(arg)=>{const [pis,did]=String(arg).split(':');const pi=+pis,p=D.patients[pi],d=D.doctors.find(x=>x.id===did);const cur=p.doctor===d.id;const c=cur&&p.consent?p.consent:{view:true,treat:true,contact:true};
  const opt=(k,t,s,req)=>`<label class="cons"><input type="checkbox" data-cons="${k}" ${c[k]?'checked':''} ${req?'disabled':''}><span class="cons-box">${I('check','xs')}</span><span class="grow"><b>${t}</b><small>${s}</small></span>${req?'<span class="tag gray">Required</span>':''}</label>`;
- const rq=docReqOf(p);return subHdr(cur?'Doctor & access':'Doctor')+(cur&&rq?`<div class="card dreq">${I('refresh','sm')}<div class="grow"><div class="fw6 t-sm">Change requested to ${D.doctors.find(x=>x.id===rq.to).name}</div><div class="t-xs">Waiting for the doctor to respond · ${rq.on}</div></div><button class="link" data-sheet="docReqInfo" data-p="${pi}">View</button></div>`:'')+`
+ const rq=docReqOf(p);return subHdr(cur?'Doctor & Access':'Doctor')+(cur&&rq?`<div class="card dreq">${I('refresh','sm')}<div class="grow"><div class="fw6 t-sm">Change requested to ${D.doctors.find(x=>x.id===rq.to).name}</div><div class="t-xs">Waiting for the doctor to respond · ${rq.on}</div></div><button class="link" data-sheet="docReqInfo" data-p="${pi}">View</button></div>`:'')+`
  <div class="card dhero">${docAv(d,72)}<div class="fw6" style="font-size:18px;margin-top:10px">${d.name}</div><div class="t-sm muted">${d.spec} · ${d.exp} experience</div>
   <div class="dhero-row"><span>${I('msg','xs')} ${d.langs}</span><span>${I('video','xs')} ${d.mode}</span></div>
   <div class="dav-slot" style="justify-content:center;margin-top:10px"><i></i>Next available ${d.slot}</div></div>
- <div class="sec-title"><h3 style="font-size:15px">${cur?'Access given':'Access to give'}</h3>${cur?`<span class="tag ok">Authorised ${p.consent.on}</span>`:''}</div>
+ <div class="sec-title"><h3>${cur?'Access given':'Access to give'}</h3>${cur?`<span class="tag ok">Authorised ${p.consent.on}</span>`:''}</div>
  <div class="card cons-card">${opt('view','View health data','Vitals, sleep, falls, location and documents',true)}${opt('treat','Treat','Add prescriptions, medication and follow-ups to the planner')}${opt('contact','Contact caregiver','Messages and calls about care')}</div>
  <div class="pad note" style="margin:-4px 0 12px">${p.name} — or you, as ${p.gender==='Female'?'her':'his'} caregiver — authorises this. You can change or revoke access anytime.</div>
  <div class="pad" style="display:grid;gap:10px">${cur?`<button class="btn brand" data-assign="${pi}:${d.id}">${I('shield','sm')} Update access</button><button class="btn ghost" data-go="doctors" data-p="${pi}">Change doctor</button><button class="btn danger" data-revoke="${pi}">Revoke access</button>`
  :p.doctor&&p.doctor!==d.id?(docReqOf(p)?`<button class="btn soft" disabled>${docReqOf(p).to===d.id?'Change already requested':'A doctor change is already pending'}</button><div class="note" style="text-align:center">Track or cancel it in Appointments.</div>`:`<button class="btn brand" data-sheet="docReq" data-p="${pi}:${d.id}">${I('refresh','sm')} Request change to ${d.name.split(' ').slice(0,2).join(' ')}</button><div class="note" style="text-align:center">${docOf(p).name} stays ${pFirst(p)}’s doctor until ${d.name.split(' ').slice(0,2).join(' ')} accepts.</div>`):`<button class="btn brand" data-assign="${pi}:${d.id}">${I('share','sm')} Share access with ${d.name.replace('Dr. ','Dr. ').split(' ').slice(0,2).join(' ')}</button>`}</div><div style="height:20px"></div>`};
-V.allVitals=()=>{const p=pat();return subHdr('Health snapshot',`<button class="icon-btn" data-sheet="calibrate" aria-label="Calibrate">${I('sliders','sm')}</button>`)+pctx('Vitals for')+`
+V.allVitals=()=>{const p=pat();return subHdr('Health Snapshot',`<button class="icon-btn" data-sheet="calibrate" aria-label="Calibrate">${I('sliders','sm')}</button>`)+pctx('Vitals for')+`
  <div class="card"><div class="row"><img class="watch-thumb watch-thumb--sm" src="${IMG.watch}" alt="H9 Ultra Care Watch"><div style="flex:1"><div class="fw6">${p.band||'No band assigned'}</div><div class="t-xs muted">${p.band?'On since 06:10 · Last signal 2 min ago':'Readings appear once a band is assigned'}</div></div>${p.band?tagFor('Wearing'):''}</div></div>
  ${p.band?`<div class="today-line">${I('cal','xs')} Today · Wed, 10 Dec 2026 · latest readings</div>
  <div class="grid2">${['hr','hrv','bp','o2','tmp','met','str','stp','slp','ssc','fall'].map(tile).join('')}</div>`:noBand()}
  <div class="card"><div class="row"><div class="bub soft">${I('sliders','sm')}</div><div style="flex:1"><div class="fw6">Calibrate</div><div class="t-xs muted">Enter a reference reading to calibrate device values</div></div><button class="btn soft sm" data-sheet="calibrate">Open</button></div></div>`};
 V.myActivities=()=>{const a=D.activity[pat().id]||[];return subHdr('My Activities')+pctx('Activity for')+(a.length?`<div class="list">${a.map(x=>li(x[2],x[3],x[0],x[1])).join('')}</div>`:`<div class="empty">No activity for ${pat().name} yet.</div>`)};
 V.cycle=()=>pat().gender!=='Female'?subHdr('Cycle')+pctx('Cycle for')+`<div class="empty">${xfExploreIcon('cycle')}<div style="margin-top:8px">Cycle tracking is available for female patients.</div></div>`:subHdr('Cycle')+pctx('Cycle for')+`<div class="card" style="text-align:center;padding:24px 16px"><div class="xf-cycle-detail">${xfExploreIcon('cycle')}</div><div class="fw6 t-md" style="margin-top:12px">Turn on cycle tracking</div><div class="t-sm muted" style="margin-top:4px">Cycle tracking is available for a female patient.</div></div>
- <div class="sec-title"><h3 style="font-size:15px">Current status</h3></div><div class="list">${['Periods are still happening','Periods have stopped for 12 months','No uterus','Not sure'].map((x,i)=>`<button class="li"><div class="grow lt" style="font-size:14px">${x}</div><span style="width:20px;height:20px;border-radius:50%;border:${i===1?'6px solid var(--brand)':'2px solid #8a9690'}"></span></button>`).join('')}</div>
- <div class="sec-title"><h3 style="font-size:15px">Hormone medicine</h3></div><div class="list">${['No hormone medicine','Medicine that stops periods','Hormone medicine that can cause unscheduled flow'].map((x,i)=>`<button class="li"><div class="grow lt" style="font-size:14px">${x}</div><span style="width:20px;height:20px;border-radius:50%;border:${i===0?'6px solid var(--brand)':'2px solid #8a9690'}"></span></button>`).join('')}</div>
+ <div class="sec-title"><h3>Current status</h3></div><div class="list">${['Periods are still happening','Periods have stopped for 12 months','No uterus','Not sure'].map((x,i)=>`<button class="li"><div class="grow lt" style="font-size:14px">${x}</div><span style="width:20px;height:20px;border-radius:50%;border:${i===1?'6px solid var(--brand)':'2px solid #8a9690'}"></span></button>`).join('')}</div>
+ <div class="sec-title"><h3>Hormone medicine</h3></div><div class="list">${['No hormone medicine','Medicine that stops periods','Hormone medicine that can cause unscheduled flow'].map((x,i)=>`<button class="li"><div class="grow lt" style="font-size:14px">${x}</div><span style="width:20px;height:20px;border-radius:50%;border:${i===0?'6px solid var(--brand)':'2px solid #8a9690'}"></span></button>`).join('')}</div>
  <div class="pad"><button class="btn brand" data-save="Cycle tracking saved">Save</button></div><div style="height:16px"></div>`;
-V.chatrooms=()=>subHdr('Chat Rooms')+`<div class="list">${[['Telangana Caregivers','128 members · 3 new','#207785'],['Andhra Pradesh Caregivers','96 members','#B41F85']].map(r=>li('users',r[2],r[0],r[1],'data-go="chat"')).join('')}</div><div class="note pad">By joining you accept the State Chat Terms & Conditions.</div>`;
+V.chatrooms=()=>subHdr('Chat Rooms')+`<div class="list">${[['Telangana Caregivers','128 members · 3 new','#207785'],['Andhra Pradesh Caregivers','96 members','#B41F85']].map(r=>li('users',r[2],r[0],r[1],'data-go="chat"')).join('')}</div><div class="note pad">By joining you accept the state chat terms and conditions.</div>`;
 V.chat=()=>subHdr('Telangana Caregivers')+`<div style="padding-top:8px"><div class="msg them"><div class="t-xs fw6" style="color:var(--brand);margin-bottom:2px">Lakshmi · Caregiver</div>Any tips for evening restlessness? My father gets anxious after 6pm.</div><div class="msg them"><div class="t-xs fw6" style="color:var(--teal);margin-bottom:2px">Suresh · Caregiver</div>A fixed walk at 5:30 helped us a lot.</div><div class="msg me">Same here — dim lights and soft music after dinner too.</div></div>
  <div style="position:sticky;bottom:0;padding:10px 16px 16px;background:var(--bg)"><div class="inp ph" style="border-radius:24px">Type a message… <span style="color:var(--brand)">${I('send','sm')}</span></div></div>`;
 
@@ -2575,14 +2575,56 @@ V.caregivers=(i)=>{const p=D.patients[+i];if(!p)return subHdr('Caregivers')+`<di
 V.cgPick=(i)=>{const p=D.patients[+i];if(!p)return V.caregivers(i);const q=(st.cgq||'').trim().toLowerCase(),sel=st.cgSel;
  const shared=new Set(cgList(p).map(x=>x.id));
  const rows=D.cgPool.filter(c=>!q||(c.name+' '+c.rel+' '+c.phone+' '+c.city).toLowerCase().includes(q));
- return subHdr('Choose caregiver')+`<div class="pad t-sm muted" style="margin:-4px 0 10px">For ${p.name}</div>
+ return subHdr('Choose Caregiver')+`<div class="pad t-sm muted" style="margin:-4px 0 10px">For ${p.name}</div>
  <div class="field"><div class="inp cg-search">${I('search','sm')}<input id="cgq" placeholder="Name, phone or city" value="${(st.cgq||'').replace(/"/g,'&quot;')}" oninput="st.cgq=this.value;cgFilter()" aria-label="Search caregivers"></div></div>
  <div class="list cg-pick">${rows.map(c=>`<button class="li cg-opt${sel===c.id?' on':''}" data-cgsel="${c.id}" aria-pressed="${sel===c.id}">${docAv(c,40)}<div class="grow"><div class="lt">${c.name}</div><div class="ls">${c.rel} · ${c.city}</div>${shared.has(c.id)?`<span class="pst pst-snz" style="margin-top:5px;padding:2px 8px">Already shares care</span>`:''}</div><span class="${sel===c.id?'pcard-check':'pcard-radio'}">${sel===c.id?I('check','sm'):''}</span></button>`).join('')||`<div class="empty" style="padding:24px">${I('search')}<div style="margin-top:8px">No caregiver matches “${st.cgq}”</div></div>`}</div>
  <button class="li cg-invite" data-sheet="cgInvite" data-p="${i}"><span class="bub sq plan-ic" style="background:var(--leaf-cyan-soft);color:var(--leaf-cyan-deep)">${I('phone','sm')}</span><div class="grow"><div class="lt">Invite by phone</div><div class="ls">Not on XFit yet? Add their name and number</div></div><span class="chev">${I('cr','sm')}</span></button>
  <div class="cg-foot"><button class="btn brand" ${sel?'':'disabled'} data-sheet="cgConfirm" data-p="${i}">${sel?'Continue with '+cgFirst(cgOf(sel)):'Select a caregiver'}</button></div>`};
 window.cgFilter=()=>{const el=document.getElementById('cgq'),pos=el.selectionStart;render();const n=document.getElementById('cgq');n.focus();n.setSelectionRange(pos,pos)};
 
-V.noPatients=()=>`<div class="hdr"><h1>XFit</h1></div><div class="empty" style="padding:60px 30px">${I('users')}<div class="fw6" style="color:var(--ink);margin-top:10px;font-size:17px">No patients yet</div><div style="margin-top:6px">Add a patient to see their vitals, planner and alerts.</div><button class="btn dark" style="margin-top:18px" data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
+V.noPatients=()=>`<div class="hdr"><h1>XFit</h1></div><div class="empty" style="padding:60px 30px">${I('users')}<div class="fw6" style="color:var(--ink);margin-top:10px;font-size:17px">No patients yet</div><div style="margin-top:6px">Add a patient to see their vitals, planner and alerts.</div><button class="btn dark" style="margin-top:18px" data-go="addPatient">${I('plus','sm')} Add patient</button></div>`;
+
+/* ===== V9.21 — one form standard =====
+   Labels: sentence case, "(optional)" on optional fields, no asterisks
+   Placeholders: "e.g. …" · Dates: "10 Dec 2026" + calendar icon, picked from the calendar sheet
+   Primary action: create → "Add …", edit → "Save changes" · Back with unsaved changes → "Discard changes?"
+   Validation: inline message under the field, first error scrolled into view */
+let FS={},formDirty=false;const FORMV=['addPatient','editProfile','healthcare','reschedule','assessment'];
+const fEsc=v=>String(v??'').replace(/"/g,'&quot;');
+const fErr=k=>FS._err&&FS._err[k]?`<div class="ferr" role="alert">${FS._err[k]}</div>`:'';
+function fIn(k,label,{ph='',opt=false,type='text',mode=''}={}){return `<div class="field"><label for="f_${k}">${label}${opt?' <span class="opt">(optional)</span>':''}</label><input id="f_${k}" class="inp${FS._err&&FS._err[k]?' bad':''}" type="${type}" ${mode?`inputmode="${mode}"`:''} placeholder="${ph}" value="${fEsc(FS[k])}" oninput="FS['${k}']=this.value;formDirty=true;if(FS._err&&FS._err['${k}']){delete FS._err['${k}'];this.classList.remove('bad');const e=this.nextElementSibling;if(e&&e.classList.contains('ferr'))e.remove()}">${fErr(k)}</div>`}
+const fmtISO=v=>{if(!v)return '';const [y,m,d]=v.split('-').map(Number);return `${d} ${MON[m-1]} ${y}`};
+function fDate(k,label,{opt=false,ph='Select date',min='',max=''}={}){return `<div class="field"><label>${label}${opt?' <span class="opt">(optional)</span>':''}</label><button type="button" class="inp fdate${FS._err&&FS._err[k]?' bad':''}${FS[k]?'':' ph'}" data-sheet="fcal" data-p="${k}|${min}|${max}">${FS[k]?fmtISO(FS[k]):ph}${I('cal','sm')}</button>${fErr(k)}</div>`}
+function fPick(k,label,ph,ic,opt){return `<div class="field"><label>${label}${opt?' <span class="opt">(optional)</span>':''}</label><button type="button" class="inp fdate${FS[k]?'':' ph'}${FS._err&&FS._err[k]?' bad':''}" data-fpick="${k}">${FS[k]||ph}${I(ic,'sm')}</button>${fErr(k)}</div>`}
+function fSeg(k,label,opts,opt){return `<div class="field"><label>${label}${opt?' <span class="opt">(optional)</span>':''}</label><div class="seg" style="margin:0">${opts.map(o=>`<button type="button" class="${FS[k]===o?'on':''}" data-fseg="${k}" data-v="${o}">${o}</button>`).join('')}</div>${fErr(k)}</div>`}
+const digits=v=>String(v||'').replace(/\D/g,'');
+function fCheck(rules){const e={};for(const [k,t,msg] of rules){const v=String(FS[k]??'').trim();
+ if(t==='req'&&!v)e[k]=msg;else if(t==='name'&&v.length<2)e[k]=msg;else if(t==='phone'&&!(digits(v).length===10||(digits(v).length===12&&digits(v).startsWith('91'))))e[k]=msg;else if(t==='phoneopt'&&v&&!(digits(v).length===10||digits(v).length===12))e[k]=msg;else if(t==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))e[k]=msg;else if(t==='pin'&&v&&!/^\d{6}$/.test(v))e[k]=msg}
+ FS._err=e;return !Object.keys(e).length}
+const AP_RULES=[['first','name','Enter the first name'],['rel','req','Enter how you are related'],['mobile','phone','Enter a 10-digit mobile number'],['alt','phoneopt','Enter a 10-digit number or leave it empty'],['email','email','Enter a valid email or leave it empty'],['gender','req','Choose a gender'],['dob','req','Choose the date of birth'],['loc','req','Add the location']];
+const EP_RULES=[['first','name','Enter your first name'],['mobile','phone','Enter a 10-digit mobile number'],['alt','phoneopt','Enter a 10-digit number or leave it empty'],['email','email','Enter a valid email or leave it empty'],['pin','pin','Enter a 6-digit PIN code']];
+V.addPatient=(m)=>{const edit=m==='edit';if(FS._v!=='ap'+m)FS={_v:'ap'+m};if(!FS._init){FS=edit?{_v:'ap'+m,_init:1,first:pat().name.split(' ')[0],last:pat().name.split(' ').slice(1).join(' '),rel:pat().rel||'',mobile:'+91 98989 89898',gender:pat().gender,dob:'1948-03-14',lang:'Telugu',cond:'Early-stage dementia',loc:'Narayanguda, Hyderabad'}:{_v:'ap'+m,_init:1}}
+ return subHdr(edit?'Edit Patient':'Add Patient')+`
+ <div class="fphoto"><div class="avatar" style="width:84px;height:84px">${I('user')}</div><button type="button" class="link" data-toast="Photo picker opens here">${edit?'Change photo':'Add photo'}</button></div>
+ ${fIn('first','First name',{ph:'e.g. Kamala'})}${fIn('last','Last name',{ph:'e.g. Rao',opt:true})}
+ ${fIn('rel','Your relationship to the patient',{ph:'e.g. Mother'})}
+ ${fIn('mobile','Mobile number',{ph:'e.g. +91 98765 43210',type:'tel',mode:'tel'})}${fIn('alt','Alternate mobile number',{ph:'e.g. +91 98765 43211',type:'tel',mode:'tel',opt:true})}
+ ${fIn('email','Email',{ph:'e.g. kamala.rao@example.com',type:'email',mode:'email',opt:true})}
+ ${fSeg('gender','Gender',['Female','Male','Other'])}
+ ${fDate('dob','Date of birth',{min:'1900-01-01',max:'2026-12-10'})}
+ ${fPick('lang','Preferred language','Select language','cd',true)}
+ ${fPick('cond','Medical condition','Select condition','cd',true)}
+ ${fPick('loc','Location','Use current location','pin')}
+ <div class="field"><label>Documents <span class="opt">(optional)</span></label><div class="row" style="gap:8px">${['Lab report','Prescription','Diagnosis'].map(x=>`<button type="button" class="btn ghost sm" style="flex:1" data-toast="File picker opens here">${I('upload','xs')} ${x}</button>`).join('')}</div></div>
+ <div class="pad"><button class="btn brand" data-fsubmit="${edit?'editPatient':'addPatient'}">${edit?'Save changes':'Add patient'}</button></div><div style="height:16px"></div>`};
+V.editProfile=()=>{if(FS._v!=='ep')FS={_v:'ep'};if(!FS._init)FS={_v:'ep',_init:1,first:'Anil',last:'Kumar',mobile:D.caregiver.phone,alt:D.caregiver.alt,email:D.caregiver.email,addr:'Narayanguda',city:'Hyderabad',state:'Telangana',pin:'500029'};
+ return subHdr('Edit Profile')+`
+ <div class="fphoto"><span class="xf-profile-avatar" style="width:84px;height:84px">AK</span><button type="button" class="link" data-toast="Photo picker opens here">Change photo</button></div>
+ ${fIn('first','First name',{ph:'e.g. Anil'})}${fIn('last','Last name',{ph:'e.g. Kumar',opt:true})}
+ ${fIn('mobile','Mobile number',{ph:'e.g. +91 98765 43210',type:'tel',mode:'tel'})}${fIn('alt','Alternate mobile number',{ph:'e.g. +91 98765 43211',type:'tel',mode:'tel',opt:true})}
+ ${fIn('email','Email',{ph:'e.g. anil.kumar@example.com',type:'email',mode:'email',opt:true})}
+ ${fIn('addr','Address',{ph:'e.g. Narayanguda',opt:true})}${fIn('city','City',{ph:'e.g. Hyderabad',opt:true})}${fIn('state','State',{ph:'e.g. Telangana',opt:true})}${fIn('pin','PIN code',{ph:'e.g. 500029',mode:'numeric',opt:true})}
+ <div class="pad"><button class="btn brand" data-fsubmit="editProfile">Save changes</button></div><div style="height:16px"></div>`};
 
 const S={};
 S.sos=()=>`<div style="text-align:center;padding:0 20px 6px"><div class="bub" style="width:64px;height:64px;margin:0 auto 10px;background:var(--danger-soft);color:var(--bad)">${I('alert')}</div><h3 style="padding:0">Emergency SOS</h3><div class="sd" style="padding:4px 0 16px">Do you need immediate help for ${pat().name}?</div></div>
@@ -2593,10 +2635,10 @@ S.patients=()=>`<h3>Patients</h3><div class="sd">Choose whose information you're
   ${d?`<button class="pdoc" data-close data-go="doctor" data-p="${i}:${d.id}">${docAv(d,34)}<span class="grow"><span class="pdoc-n">${d.name}</span><span class="pdoc-s">${p.docReq?`<b class="pdoc-wait">Change to ${D.doctors.find(x=>x.id===p.docReq.to).name} requested</b>`:`${d.spec} · <b>Authorised to view &amp; treat</b>`}</span></span><span class="pdoc-a">Manage</span></button>`
      :`<button class="pdoc pdoc-empty" data-close data-go="doctors" data-p="${i}"><span class="pdoc-ic">${I('steth','sm')}</span><span class="grow"><span class="pdoc-n">Share with a doctor</span><span class="pdoc-s">No doctor yet · give access to view and treat</span></span><span class="pdoc-a">Share</span></button>`}
  </div>`}).join('')}</div>
- <div class="pad"><button class="btn soft" data-close data-go="addPatient">${I('plus','sm')} Add Patient</button></div>`;
+ <div class="pad"><button class="btn soft" data-close data-go="addPatient">${I('plus','sm')} Add patient</button></div>`;
 S.band=()=>{const p=pat();return p.band?`<div class="sheet-band-hero"><img class="watch-thumb watch-thumb--hero" src="${IMG.watch}" alt="H9 Ultra Care Watch"><h3>${p.band}</h3><div class="sd">Assigned to ${p.name}</div></div>
  <div class="card"><div class="kv"><span>Status</span>${tagFor('Wearing')}</div><div class="kv"><span>Worn for</span><span>9h 20m</span></div></div><div class="card band-bat"><div class="row between"><div class="row" style="gap:10px"><span class="bat-ic">${I('battery','sm')}</span><div><div class="fw6">Battery 64%</div><div class="t-xs muted">About 1 day 6 h left · last charged today 06:05</div></div></div>${tagFor('Good')}</div><div class="prog" style="margin-top:10px"><i style="width:64%;background:var(--leaf-green)"></i></div><div class="t-xs muted" style="margin-top:6px">We’ll alert you when it drops below 20%.</div></div><div class="card"><div class="kv"><span>Last sync</span><span>12 min ago</span></div></div>
- <div class="pad" style="display:grid;gap:10px"><button class="btn dark" data-toast="Saved 214 readings. Sleep nights: 1">${I('refresh','sm')} Sync H9Ultra</button><button class="btn ghost" data-toast="Scanning for 8 seconds">${I('search','sm')} Scan for band</button></div>`
+ <div class="pad" style="display:grid;gap:10px"><button class="btn dark" data-toast="Synced 214 readings, including last night's sleep">${I('refresh','sm')} Sync H9 Ultra</button><button class="btn ghost" data-toast="Scanning for 8 seconds">${I('search','sm')} Scan for band</button></div>`
  :`<div class="empty">${I('watch')}<div class="fw6" style="color:var(--ink);margin-top:10px">This patient has no band assigned.</div></div>`};
 S.plDel=id=>{const it=plFind(id);if(!it)return `<h3>Item not found</h3><div class="sd">It may have been deleted already.</div><div class="pad"><button class="btn soft" data-close>Close</button></div>`;return `<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Delete ${it.name}?</h3><div class="sd" style="padding:6px 0 16px">Reminders stop for ${pat().name}. Past records stay in the history. To stop it for a while instead, pause it.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-pldel="${id}">Delete</button>${it.paused?'':`<button class="btn ghost" data-plpause="${id}" data-from="form">Pause instead</button>`}<button class="btn soft" data-close>Cancel</button></div>`};
 S.plDiscard=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Discard changes?</h3><div class="sd" style="padding:6px 0 16px">What you entered will be lost.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-pldiscard>Discard</button><button class="btn soft" data-close>Keep editing</button></div>`;
@@ -2622,9 +2664,9 @@ S.dose=(arg)=>{const [id,t,ds]=String(arg).split('|');const it=plFind(id);if(!it
  <div class="dose-why">${reasons.map(r=>`<button class="chip" data-dose="${arg}~missed~${r}">${r}</button>`).join('')}</div>`+edit};
 
 S.cgInvite=(i)=>`<h3>Invite a caregiver</h3><div class="sd">They get an SMS to join XFit and are added to this list.</div>
- <div class="field"><label for="cgn">Full name</label><input id="cgn" class="inp" placeholder="eg: Ravi Rao" maxlength="40"></div>
- <div class="field"><label for="cgr">Relationship</label><input id="cgr" class="inp" placeholder="eg: Son, Home nurse" maxlength="30"></div>
- <div class="field"><label for="cgp">Mobile number</label><input id="cgp" class="inp" inputmode="tel" placeholder="+91 98765 43210" maxlength="16"></div>
+ <div class="field"><label for="cgn">Full name</label><input id="cgn" class="inp" placeholder="e.g. Ravi Rao" maxlength="40"></div>
+ <div class="field"><label for="cgr">Relationship</label><input id="cgr" class="inp" placeholder="e.g. Son or home nurse" maxlength="30"></div>
+ <div class="field"><label for="cgp">Mobile number</label><input id="cgp" class="inp" inputmode="tel" placeholder="e.g. +91 98765 43210" maxlength="16"></div>
  <div class="ferr" id="cgerr" style="margin:0 20px 8px"></div>
  <div class="pad" style="display:grid;gap:10px"><button class="btn brand" data-cginvite="${i}">Invite and select</button><button class="btn soft" data-close>Cancel</button></div>`;
 
@@ -2647,7 +2689,7 @@ S.docReq=(arg)=>{const [pi,did]=String(arg).split(':');const p=D.patients[+pi],d
  return `<h3>Request doctor change</h3><div class="sd">For ${p.name}. ${cur?cur.name+' stays the doctor until '+d.name+' accepts.':''}</div>
  <div class="dreq-pair">${cur?docAv(cur,40):''}<span class="cg-arrow">${I('cr','sm')}</span>${docAv(d,40)}<div class="grow"><div class="fw6 t-sm">${d.name}</div><div class="t-xs muted">${d.spec}</div></div></div>
  <div class="field"><label>Reason</label><div class="chips" style="padding:0;flex-wrap:wrap;gap:6px">${R.map(r=>`<button class="chip ${sel===r?'on':''}" onclick="st.dreason='${r}';st.dnote=document.getElementById('dnote').value;openSheet('docReq','${arg}')">${r}</button>`).join('')}</div><div class="ferr" id="drerr"></div></div>
- <div class="field"><label for="dnote">Note for the doctor <span class="muted" style="font-weight:400">(optional)</span></label><textarea id="dnote" class="inp" rows="3" maxlength="240" placeholder="eg: Mother needs a neurologist for memory issues">${(st.dnote||'').replace(/</g,'&lt;')}</textarea></div>
+ <div class="field"><label for="dnote">Note for the doctor <span class="opt">(optional)</span></label><textarea id="dnote" class="inp" rows="3" maxlength="240" placeholder="e.g. Mother needs a neurologist for memory issues">${(st.dnote||'').replace(/</g,'&lt;')}</textarea></div>
  <div class="pad" style="display:grid;gap:10px"><button class="btn brand" data-dreqsubmit="${arg}">Send request</button><button class="btn soft" data-close>Cancel</button></div>`};
 S.docReqInfo=(pi)=>{const p=D.patients[+pi],rq=docReqOf(p);if(!rq)return `<h3>No pending request</h3><div class="pad"><button class="btn soft" data-close>Close</button></div>`;const d=D.doctors.find(x=>x.id===rq.to),cur=docOf(p);
  return `<h3>Doctor change request</h3><div class="sd">For ${p.name}</div>
@@ -2662,12 +2704,22 @@ S.vcal=(k)=>{const a=st.calm?new Date(st.calm):new Date(vAnchor().getFullYear(),
  <div class="vcal-head"><button class="pbar-a" ${prevOk?`data-calm="-1" data-p="${k}"`:'disabled'} aria-label="Previous month">${I('cl','sm')}</button><b>${['January','February','March','April','May','June','July','August','September','October','November','December'][m]} ${y+1}</b><button class="pbar-a" ${nextOk?`data-calm="1" data-p="${k}"`:'disabled'} aria-label="Next month">${I('cr','sm')}</button></div>
  <div class="vcal">${['M','T','W','T','F','S','S'].map(x=>`<span class="vcal-w">${x}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(days)].map((_,i)=>{const d=new Date(y,m,i+1),off=futureD(d)||d<DSTART;return `<button class="vcal-d${sameD(d,sel)?' on':''}${sameD(d,PT)?' today':''}" ${off?'disabled':`data-vpick="${y}-${m}-${i+1}"`} aria-label="${WD[d.getDay()]} ${i+1} ${MON[m]}${off?', no data':''}">${i+1}</button>`}).join('')}</div>
  <div class="pad" style="display:grid;gap:10px;margin-top:6px"><button class="btn soft" data-vpick="${PT.getFullYear()}-${PT.getMonth()}-${PT.getDate()}">Go to today</button></div>`};
+S.fcal=(arg)=>{const [key,min,max]=String(arg).split('|');const cur=key.startsWith('fd.')?(FD&&FD[key.slice(3)]):FS[key];
+ const base=st.fcm||(cur?cur.slice(0,7)+'-01':(key==='dob'?'1950-01-01':'2026-12-01'));const [Y,M]=base.split('-').map(Number);const L=new Date(Y-1,M-1,1);const first=(L.getDay()+6)%7,days=new Date(Y-1,M,0).getDate();
+ const iso=d=>`${Y}-${String(M).padStart(2,'0')}-${String(d).padStart(2,'0')}`;const prevM=M===1?`${Y-1}-12-01`:`${Y}-${String(M-1).padStart(2,'0')}-01`,nextM=M===12?`${Y+1}-01-01`:`${Y}-${String(M+1).padStart(2,'0')}-01`;
+ const pOk=!min||prevM.slice(0,7)>=min.slice(0,7),nOk=!max||nextM.slice(0,7)<=max.slice(0,7);
+ const yrs=key==='dob';
+ return `<h3>${yrs?'Date of birth':'Pick a date'}</h3>
+ <div class="vcal-head"><button class="pbar-a" ${pOk?`data-fcm="${prevM}" data-p="${arg}"`:'disabled'} aria-label="Previous month">${I('cl','sm')}</button><b>${['January','February','March','April','May','June','July','August','September','October','November','December'][M-1]} ${Y}</b><button class="pbar-a" ${nOk?`data-fcm="${nextM}" data-p="${arg}"`:'disabled'} aria-label="Next month">${I('cr','sm')}</button></div>
+ ${yrs?`<div class="row" style="gap:6px;justify-content:center;margin:-4px 0 10px">${[-10,-1].map(n=>`<button class="chip" data-fcm="${Y+n}-${String(M).padStart(2,'0')}-01" data-p="${arg}">${n} yr${n===-1?'':'s'}</button>`).join('')}${[1,10].map(n=>`<button class="chip" ${!max||`${Y+n}`<=max.slice(0,4)?`data-fcm="${Y+n}-${String(M).padStart(2,'0')}-01" data-p="${arg}"`:'disabled'}>+${n} yr${n===1?'':'s'}</button>`).join('')}</div>`:''}
+ <div class="vcal">${['M','T','W','T','F','S','S'].map(x=>`<span class="vcal-w">${x}</span>`).join('')}${'<span></span>'.repeat(first)}${[...Array(days)].map((_,i)=>{const v=iso(i+1),off=(min&&v<min)||(max&&v>max);return `<button class="vcal-d${v===cur?' on':''}${v==='2026-12-10'?' today':''}" ${off?'disabled':`data-fcpick="${key}" data-v="${v}"`}>${i+1}</button>`}).join('')}</div>
+ <div class="pad" style="margin-top:10px"><button class="btn soft" data-close>Cancel</button></div>`};
 S.calibrate=()=>`<h3>Calibrate</h3><div class="sd"><b>${pat().name}'s ${pat().band||'band'}.</b> Enter a reference reading for each vital and save it. Every save is stored with a timestamp and used to calibrate device values on the app.</div>
- ${[['Heart Rate','bpm','Last: 74 · 2 Dec, 9:10 am'],['Blood Pressure','mmHg','Last: 126/80 · 2 Dec, 9:12 am'],['Body Temperature','°F','No reading yet'],['SpO₂','%','Last: 96 · 1 Dec, 8:40 pm']].map(([n,u,l])=>`<div class="field"><label>${n} · Unit: ${u}</label><input class="inp" placeholder="${l}"></div>`).join('')}
+ ${[['Heart rate','bpm','Last 74 · 2 Dec, 9:10 AM'],['Blood pressure','mmHg','Last 126/80 · 2 Dec, 9:12 AM'],['Body temperature','°F','No reading yet'],['SpO₂','%','Last 96 · 1 Dec, 8:40 PM']].map(([n,u,l])=>`<div class="field"><label>${n} · ${u} <span class="opt">(optional)</span></label><input class="inp" inputmode="decimal" placeholder="${l}"></div>`).join('')}
  <div class="pad"><button class="btn brand" data-close data-toast="Calibration saved">Save</button></div>`;
-S.logout=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Logout?</h3><div class="sd" style="padding:6px 0 16px">You will need to log in again to see your patients.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-close data-toast="Logged out">Logout</button><button class="btn ghost" data-close>Cancel</button></div>`;
+S.logout=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Log out?</h3><div class="sd" style="padding:6px 0 16px">You will need to log in again to see your patients.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-close data-toast="Logged out">Log out</button><button class="btn ghost" data-close>Cancel</button></div>`;
 S.unlink=(i)=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Unlink ${D.patients[+i].name}?</h3><div class="sd" style="padding:6px 0 16px">Their record stays in the system but you will no longer see them.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-close data-toast="Patient unlinked">Unlink</button><button class="btn ghost" data-close>Cancel</button></div>`;
-S.cancelAppt=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Cancel appointment?</h3><div class="sd" style="padding:6px 0 16px">This can't be undone.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-close data-toast="Appointment cancelled">Yes, Cancel</button><button class="btn ghost" data-close>Keep appointment</button></div>`;
+S.cancelAppt=()=>`<div style="text-align:center;padding:0 20px"><h3 style="padding:0">Cancel appointment?</h3><div class="sd" style="padding:6px 0 16px">This can't be undone.</div></div><div class="pad" style="display:grid;gap:10px"><button class="btn danger" data-close data-toast="Appointment cancelled">Yes, cancel</button><button class="btn ghost" data-close>Keep appointment</button></div>`;
 
 /* ---------- events ---------- */
 document.getElementById('phone').addEventListener('click',e=>{
@@ -2687,6 +2739,14 @@ document.getElementById('phone').addEventListener('click',e=>{
   D.patients.splice(+i,1);D.pi=Math.min(D.pi>+i?D.pi-1:D.pi===+i?0:D.pi,Math.max(0,D.patients.length-1));
   closeSheet();st.cgSel=null;st.cgMode=null;st.cgq='';stack=[{v:'home'}];tab='home';render(true);toast(`${p.name} handed over to ${c.name}`);return}
  if(d.cgrm){const [i,id]=d.cgrm.split(':');const p=D.patients[+i];p.cgs=cgList(p).filter(x=>x.id!==id);closeSheet();render();toast(cgOf(id).name+' removed');return}
+ if(d.rsday){st.rsDay=+d.rsday;formDirty=true;render();return}
+ if(d.rsslot!==undefined){st.rsSlot=+d.rsslot;formDirty=true;render();return}
+ if(d.fseg){FS[d.fseg]=d.v;formDirty=true;if(FS._err)delete FS._err[d.fseg];render();return}
+ if(d.fpick){const sample={lang:'Telugu',cond:'Early-stage dementia',loc:'Narayanguda, Hyderabad'};FS[d.fpick]=FS[d.fpick]?'':sample[d.fpick];formDirty=true;if(FS._err)delete FS._err[d.fpick];render();if(d.fpick==='loc'&&FS.loc)toast('Location added');return}
+ if(d.fcm){st.fcm=d.fcm;openSheet('fcal',d.p);return}
+ if(d.fcpick){const k=d.fcpick;if(k.startsWith('fd.')){FD[k.slice(3)]=d.v;FD.dirty=true;if(FD.err)delete FD.err[k.slice(3)]}else{FS[k]=d.v;formDirty=true;if(FS._err)delete FS._err[k]}st.fcm=null;closeSheet();render();return}
+ if(d.fsubmit){const kind=d.fsubmit;const ok=fCheck(kind==='editProfile'?EP_RULES:AP_RULES);if(!ok){render();const b=view.querySelector('.ferr');if(b){const r0=b.getBoundingClientRect(),vr=view.getBoundingClientRect();view.scrollBy({top:r0.top-vr.top-220,behavior:'smooth'})}toast('Check the highlighted fields');return}
+  const nm=(FS.first||'').trim();formDirty=false;FS={};back();toast(kind==='addPatient'?nm+' added':kind==='editPatient'?'Changes saved':'Profile saved');return}
  if(d.vshift){const ck=xfCurrentVital()==='ssc'?'durN':'dur';const r=(xfCurrentVital()==='ssc'?1:0)+(st.chip[ck]??0);const a=vAnchor(),dir=+d.vshift;if(!canShift(r,a,dir))return;let n=shiftAnchor(r,a,dir);if(futureD(n))n=new Date(PT);st.vdate=n.getTime();render();return}
  if(d.calm){const base=st.calm?new Date(st.calm):new Date(vAnchor().getFullYear(),vAnchor().getMonth(),1);st.calm=new Date(base.getFullYear(),base.getMonth()+(+d.calm),1).getTime();openSheet('vcal',d.p);return}
  if(d.vpick){const [y,m,dd]=d.vpick.split('-').map(Number);st.vdate=new Date(y,m,dd).getTime();st.calm=null;if(xfCurrentVital()==='ssc'){st.chip.durN=0}else st.chip.dur=0;closeSheet();render();return}
@@ -2710,7 +2770,7 @@ document.getElementById('phone').addEventListener('click',e=>{
  if(d.plpause){const it=plFind(d.plpause);if(it){it.paused=!it.paused;closeSheet();if(d.from==='form'){FD=null;back()}render();toast(it.name+(it.paused?' paused. Reminders are off':' resumed'))}return}
  if(d.pldel){const it=plFind(d.pldel);PL[pat().id]=plItems().filter(x=>x.id!==d.pldel);closeSheet();FD=null;back();toast((it?it.name:'Item')+' deleted');return}
  if('plback' in d){if(FD&&FD.dirty)return openSheet('plDiscard');FD=null;return back()}
- if('pldiscard' in d){FD=null;closeSheet();return back()}
+ if('pldiscard' in d){FD=null;FS={};formDirty=false;closeSheet();return back()}
  if('plsave' in d){const e=fdValidate();FD.err=e;if(Object.keys(e).length){render();const b=view.querySelector('.ferr');if(b){const r=b.getBoundingClientRect(),vr=view.getBoundingClientRect();if(r.top<vr.top+140||r.bottom>vr.bottom-40)view.scrollBy({top:r.top-vr.top-220,behavior:'smooth'})}toast('Check the highlighted fields');return}
   const f=FD,a=f.kind==='act';const rec={id:f.edit?f.id:'n'+(++PLID),kind:f.kind,name:f.name.trim(),times:[...f.times].sort((x,y)=>tm(x)-tm(y)),freq:f.freq,days:f.days,every:+f.every||2,start:f.start,end:f.end,paused:f.edit?!!f.paused:false};
   if(a)Object.assign(rec,{type:f.type,mins:+f.mins,goal:f.type==='Walking'?+f.goal||0:0,band:f.type==='Walking'&&!!f.band&&!!pat().band});else Object.assign(rec,{qty:+f.qty,unit:f.unit});
@@ -2723,7 +2783,7 @@ document.getElementById('phone').addEventListener('click',e=>{
   stack=[stack[0]];render(true);toast(was?'Access updated for '+doc.name:'Shared with '+doc.name+'. They can now view and treat '+p.name.split(' ')[0]);setTimeout(()=>openSheet('patients'),350);return}
  if(d.revoke!==undefined){const p=D.patients[+d.revoke];const n=docOf(p)?.name;p.doctor=null;p.consent=null;stack=[stack[0]];render(true);toast('Access revoked for '+n);setTimeout(()=>openSheet('patients'),350);return}
  if('close' in d)closeSheet();
- if('back' in d)return back();
+ if('back' in d){if(formDirty&&FORMV.includes(stack.at(-1).v))return openSheet('plDiscard');return back()}
  if(d.tab){closeSheet();return setTab(d.tab)}
  if(d.vital)return xfGoVital(d.vital);
  if(d.vitalStep)return xfStepVital(+d.vitalStep);
